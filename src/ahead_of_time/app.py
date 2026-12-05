@@ -139,10 +139,15 @@ def quarter_label(ts) -> str:
 
 
 @st.cache_data(ttl=600, show_spinner=False)
+def _ch_ping() -> bool:
+    # Raises on failure: Streamlit does not cache exceptions, so an outage is retried on the next rerun.
+    db.client().query("SELECT 1")
+    return True
+
+
 def ch_ok() -> bool:
     try:
-        db.client().query("SELECT 1")
-        return True
+        return _ch_ping()
     except Exception:  # noqa: BLE001
         return False
 
