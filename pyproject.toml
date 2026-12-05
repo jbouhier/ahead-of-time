@@ -1,0 +1,51 @@
+[project]
+name = "ahead-of-time"
+version = "0.1.0"
+description = "Forecast, then prescribe: Timestral forecasts, a Mistral agent proposes, a human approves."
+readme = "README.md"
+authors = [
+    { name = "JB Bouhier", email = "jb.bouhier@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "clickhouse-connect>=1.14.0",
+    "langfuse>=5.3.0",
+    "mistralai>=3.11.0",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+    "timestral",
+    "torch>=2.4",
+]
+
+[project.scripts]
+ahead-of-time = "ahead_of_time:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+timestral = { git = "https://github.com/mistralai/timestral.git" }
+# CPU-only torch on Linux (Docker / HF Spaces): avoids ~3 GB of CUDA wheels. macOS uses PyPI.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["docs/vendor"]  # third-party docs, keep verbatim
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

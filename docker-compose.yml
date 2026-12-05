@@ -1,0 +1,18 @@
+# Local fallback stack. `docker compose up -d`
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    ports:
+      - "8123:8123"   # HTTP (clickhouse-connect, MCP)
+      - "9000:9000"   # native (clickhouse-client)
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: hackathon
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+
+volumes:
+  clickhouse-data:

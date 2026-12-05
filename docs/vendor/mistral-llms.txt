@@ -1,0 +1,646 @@
+# Welcome to Mistral Documentation
+
+> All our documentation in your hands: build, customize, and deploy AI, your way
+
+Each link points to the Markdown version of the page.
+The full content of the documentation is available at /llms-full.txt, and for each section in its own llms-full.txt file.
+
+## Admin overview
+
+Full content of this section: /llms/admin/llms-full.txt
+
+- [Admin overview](/llms/admin/llms.txt): Understand how the Admin Panel organizes your Organization, Workspaces, and members, and where to manage access, usage, and policies.
+- [Admin API overview](/llms/admin/admin-api/llms.txt): Manage your Organization programmatically: users, groups, Workspaces, API keys, limits, usage, and audit logs.
+  - [API reference](/llms/admin/admin-api/api-reference/llms.txt): Admin API endpoint reference generated from the OpenAPI specification.
+  - [Authentication and Admin API keys](/llms/admin/admin-api/authentication/llms.txt): How Admin API keys work, where to create them, and how to authenticate requests.
+  - [Manage groups and roles with the Admin API](/llms/admin/admin-api/manage-groups-roles/llms.txt): Create user groups, manage membership and Workspace assignments, and list roles with the Admin API.
+  - [Manage users with the Admin API](/llms/admin/admin-api/manage-users/llms.txt): List, create, update, invite, deactivate, reactivate, and remove Organization users with the Admin API.
+  - [Manage Workspaces with the Admin API](/llms/admin/admin-api/manage-workspaces/llms.txt): List, create, update, and delete Workspaces and manage their members with the Admin API.
+  - [Usage metrics with the Admin API](/llms/admin/admin-api/usage-metrics/llms.txt): Retrieve billing usage, spending and rate limits, le Chat activity, and Vibe Code analytics with the Admin API.
+  - [User provisioning with the Admin API](/llms/admin/admin-api/user-provisioning/llms.txt): Bulk-create or invite users, organize them into a user group, and grant the group access to a Workspace with the Admin API.
+- [Billing and usage](/llms/admin/billing-usage/llms.txt): Review your plan, manage payment and credits, download invoices, track usage, and set spending limits for your Organization.
+  - [Billing](/llms/admin/billing-usage/billing/llms.txt): Manage payment methods, billing information, prepaid credits, and invoices for your Organization.
+  - [Invoices](/llms/admin/billing-usage/invoices/llms.txt): Find and download your invoices.
+  - [Limits](/llms/admin/billing-usage/limits/llms.txt): Cap what your Organization, Workspaces, user groups, users, and API keys spend, and see what happens when a spending limit is reached.
+  - [Subscription](/llms/admin/billing-usage/subscriptions/llms.txt): Review your Mistral plan, seats, included monthly usage, and pay-as-you-go settings across Vibe, Studio, and the API.
+  - [Usage and rate limits](/llms/admin/billing-usage/usage-limits/llms.txt): Monitor Organization usage and review API rate limits.
+- [Access and permissions](/llms/admin/identity-access/llms.txt): Manage members, roles, groups, Connectors, API keys, and machine identities, and control who can do what in your Organization.
+  - [API key expiration policy](/llms/admin/identity-access/api-key-policy/llms.txt): Set a maximum validity period for new API keys, and see how Organization and Workspace limits interact with existing keys.
+  - [API keys](/llms/admin/identity-access/api-keys/llms.txt): Create, review, rotate, and delete API keys across Workspaces, and understand API key types and scope.
+  - [Connectors](/llms/admin/identity-access/connectors/llms.txt): Manage organization app connections and Connector tool access from Admin.
+  - [User groups](/llms/admin/identity-access/groups/llms.txt): Group users to manage Workspace access and roles at scale.
+  - [Roles and permissions (RBAC)](/llms/admin/identity-access/roles-permissions/llms.txt): Predefined Organization and Workspace roles, what each one grants, and how to assign them.
+  - [SCIM provisioning](/llms/admin/identity-access/scim/llms.txt): Automatically provision users and groups from your identity provider, manage their lifecycle, and reconcile access with manual sync.
+    - [Set up SCIM with Microsoft Entra ID](/llms/admin/identity-access/scim/microsoft-entra/llms.txt): Configure Microsoft Entra ID to provision users and groups into Mistral with SCIM, protect against accidental deactivation, and verify the result.
+  - [Service accounts](/llms/admin/identity-access/service-accounts/llms.txt): Give a workload its own non-human identity in a workspace, with its own roles and its own credentials.
+  - [User management](/llms/admin/identity-access/user-management/llms.txt): Manage members, invitations, Organization roles, seats, Workspaces, groups, and user API keys, and deactivate or remove members.
+  - [Web search domain filtering](/llms/admin/identity-access/web-search-domain-filtering/llms.txt): Restrict which websites Mistral can reach for your Organization, using an allowlist or a blocklist.
+  - [Workload identity federation](/llms/admin/identity-access/workload-identity/llms.txt): Let a workload authenticate as a service account with short-lived tokens signed by your own cluster, instead of a stored secret.
+- [Monitor and comply](/llms/admin/monitor-comply/llms.txt): Track actions in your Organization with audit logs and control whether API inputs and outputs are retained with zero data retention.
+  - [Audit logs](/llms/admin/monitor-comply/audit-logs/llms.txt): Track user activity, API key usage, and security events across Studio and Vibe with a chronological record of actions.
+    - [Managed deployments audit logs](/llms/admin/monitor-comply/audit-logs/managed-deployments/llms.txt): Which audit log events a managed deployment records, how to read them, and why a deploy produces several status changes.
+    - [Audit logs reference](/llms/admin/monitor-comply/audit-logs/reference/llms.txt): Audit log response fields, filters, actor types, target types, and event types.
+    - [Workflows audit logs](/llms/admin/monitor-comply/audit-logs/workflows/llms.txt): Which audit log events Workflows records for executions, schedules, workers, and hardened deployments, how to read them, and why one action can record two entries.
+  - [Content marking](/llms/admin/monitor-comply/content-marking/llms.txt): Learn about the Organization content-marking setting, who can change it, and how to enable it for Studio.
+  - [Zero data retention](/llms/admin/monitor-comply/zero-data-retention/llms.txt): Learn what zero data retention covers, which API endpoints are eligible, and how to request it for your Organization.
+- [Set up your Organization](/llms/admin/set-up-organization/llms.txt): Create your Organization, understand Enterprise Accounts, verify your domain, and choose how members sign in.
+  - [Create your Organization](/llms/admin/set-up-organization/create-organization/llms.txt): Create your Mistral Organization and add your first members.
+  - [Enterprise Accounts](/llms/admin/set-up-organization/enterprise-accounts/llms.txt): Understand how Enterprise Accounts fit above Organizations.
+  - [Choose a sign-in method](/llms/admin/set-up-organization/sign-in-method/llms.txt): Compare email domain authentication and SAML SSO to choose how members join and sign in to your Organization.
+    - [Email domain authentication](/llms/admin/set-up-organization/sign-in-method/email-domain-authentication/llms.txt): Let users with an email address on a verified domain join your Organization, and enable or disable this setting.
+    - [Single sign-on (SSO)](/llms/admin/set-up-organization/sign-in-method/saml-sso/llms.txt): Configure SAML single sign-on so members of your Organization sign in with your corporate identity provider.
+  - [Verify your domain](/llms/admin/set-up-organization/verify-domain/llms.txt): Verify domain ownership with a DNS record.
+- [Create your first Workspace](/llms/admin/workspaces/llms.txt): Understand what a Workspace is and create one inside your Organization.
+  - [Manage Workspace usage and limits](/llms/admin/workspaces/usage-limits/llms.txt): Monitor Workspace consumption, set Workspace spending limits, and understand rate limits.
+  - [Workspaces in Studio](/llms/admin/workspaces/workspaces-in-studio/llms.txt): Understand what Workspaces change for Studio users and what admins can configure.
+  - [Workspaces in Vibe](/llms/admin/workspaces/workspaces-in-vibe/llms.txt): Understand what Workspaces change for Vibe users and what admins can configure.
+
+## API Reference
+
+Full content of this section: /llms/api/llms-full.txt
+
+- [API Reference](/llms/api/llms.txt): Browse every endpoint of the Mistral API, with its parameters, request body, response, and code samples in TypeScript, Python, and curl.
+- Endpoint
+  - [Agents](/llms/api/endpoint/agents/llms.txt): Agents API.
+  - Audio
+    - [Audio Agents](/llms/api/endpoint/audio/agents/llms.txt): API for audio agents.
+    - [Audio Sessions](/llms/api/endpoint/audio/sessions/llms.txt): API for real-time audio agent sessions.
+    - [Audio Speech](/llms/api/endpoint/audio/speech/llms.txt): API for speech generation.
+    - [Audio Transcriptions](/llms/api/endpoint/audio/transcriptions/llms.txt): API for audio transcription.
+    - [Audio Voices](/llms/api/endpoint/audio/voices/llms.txt): API for voice management.
+  - [Batch](/llms/api/endpoint/batch/llms.txt): Batch API
+  - Beta
+    - Admin
+      - [Beta Admin API Keys](/llms/api/endpoint/beta/admin/api-keys/llms.txt): (beta) Admin API - manage API keys. Requires an admin API key.
+      - [Beta Admin Audit Logs](/llms/api/endpoint/beta/admin/audit-logs/llms.txt): (beta) Admin API - access audit logs. Requires an admin API key.
+      - [Beta Admin Billing](/llms/api/endpoint/beta/admin/billing/llms.txt): (beta) Admin API - manage spend limits, rate limits and roles. Requires an admin API key.
+      - [Beta Admin SCIM](/llms/api/endpoint/beta/admin/scim/llms.txt): (beta) Admin - Scim API.
+      - [Beta Admin User Groups](/llms/api/endpoint/beta/admin/user-groups/llms.txt): (beta) Admin API - manage user groups. Requires an admin API key.
+      - [Beta Admin Users](/llms/api/endpoint/beta/admin/users/llms.txt): (beta) Admin API - manage users. Requires an admin API key.
+      - [Beta Admin Vibe Code Analytics](/llms/api/endpoint/beta/admin/vibe-code-analytics/llms.txt): Admin usage analytics for Vibe Code.
+      - [Beta Admin Vibe Work Analytics](/llms/api/endpoint/beta/admin/vibe-work-analytics/llms.txt): Admin usage analytics for Vibe Work.
+      - [Beta Admin Workspaces](/llms/api/endpoint/beta/admin/workspaces/llms.txt): (beta) Admin API - manage workspaces. Requires an admin API key.
+    - [Beta Agents](/llms/api/endpoint/beta/agents/llms.txt): (beta) Agents API
+    - [Beta Billing](/llms/api/endpoint/beta/billing/llms.txt): (beta) Billing API.
+    - [Beta Connectors](/llms/api/endpoint/beta/connectors/llms.txt): (beta) Connectors API - manage your connectors
+    - Context
+      - [Beta Context Search Indexes](/llms/api/endpoint/beta/context/search_indexes/llms.txt): (beta) Context - Search Indexes API.
+    - [Beta Conversations](/llms/api/endpoint/beta/conversations/llms.txt): (beta) Conversations API
+    - [Beta Libraries](/llms/api/endpoint/beta/libraries/llms.txt): (beta) Libraries API to create and manage libraries - index your documents to enhance agent capabilities.
+      - [Beta Libraries Accesses](/llms/api/endpoint/beta/libraries/accesses/llms.txt): (beta) Libraries API - manage access to a library.
+      - [Beta Libraries Documents](/llms/api/endpoint/beta/libraries/documents/llms.txt): (beta) Libraries API - manage documents in a library.
+    - Observability
+      - [Beta Observability Datasets](/llms/api/endpoint/beta/observability/datasets/llms.txt): (beta) Observability API - datasets.
+        - [Beta Observability Datasets Records](/llms/api/endpoint/beta/observability/datasets/records/llms.txt): (beta) Observability API - dataset records.
+      - [Beta Observability Evaluations](/llms/api/endpoint/beta/observability/evaluations/llms.txt): (beta) Observability - Evaluations API.
+        - [Beta Observability Evaluations Scorers](/llms/api/endpoint/beta/observability/evaluations/scorers/llms.txt): (beta) Observability - Evaluations - Scorers API.
+      - [Beta Observability Logs](/llms/api/endpoint/beta/observability/logs/llms.txt): (beta) Observability API - logs.
+      - [Beta Observability Spans](/llms/api/endpoint/beta/observability/spans/llms.txt): (beta) Observability API - spans.
+      - [Beta Observability Traces](/llms/api/endpoint/beta/observability/traces/llms.txt): (beta) Observability API - traces.
+    - [Beta Prompts](/llms/api/endpoint/beta/prompts/llms.txt): (beta) Prompts API.
+    - Rag
+      - [Beta RAG Ingestion Pipeline Configurations](/llms/api/endpoint/beta/rag/ingestion_pipeline_configurations/llms.txt): (beta) RAG API - ingestion pipeline configurations.
+    - [Beta Service Accounts](/llms/api/endpoint/beta/service_accounts/llms.txt): (beta) Service Accounts API.
+    - [Beta Skills](/llms/api/endpoint/beta/skills/llms.txt): (beta) Skills API.
+    - [Beta Triggers](/llms/api/endpoint/beta/triggers/llms.txt): (beta) Triggers API.
+    - [Beta Users](/llms/api/endpoint/beta/users/llms.txt): (beta) Users API.
+    - [Beta Webhooks](/llms/api/endpoint/beta/webhooks/llms.txt): (beta) Webhooks API.
+  - [Chat](/llms/api/endpoint/chat/llms.txt): Chat Completion API.
+  - [Classifiers](/llms/api/endpoint/classifiers/llms.txt): Classifiers API.
+  - [Embeddings](/llms/api/endpoint/embeddings/llms.txt): Embeddings API.
+  - [Events](/llms/api/endpoint/events/llms.txt): Events API.
+  - [Files](/llms/api/endpoint/files/llms.txt): Files API
+  - [FIM](/llms/api/endpoint/fim/llms.txt): Fill-in-the-middle API.
+  - [Models](/llms/api/endpoint/models/llms.txt): Model Management API
+  - [OCR](/llms/api/endpoint/ocr/llms.txt): OCR API
+  - Realtime
+    - [Realtime Sessions](/llms/api/endpoint/realtime/sessions/llms.txt): Realtime - Sessions API.
+  - [Responses](/llms/api/endpoint/responses/llms.txt): Stateless Responses API for text, images, reasoning, function calls, and streaming.
+  - [Watermarking](/llms/api/endpoint/watermarking/llms.txt): Watermarking API.
+  - [Workflows](/llms/api/endpoint/workflows/llms.txt): Workflows API.
+    - [Workflows Deployments](/llms/api/endpoint/workflows/deployments/llms.txt): Workflows API - deployments.
+    - [Workflows Events](/llms/api/endpoint/workflows/events/llms.txt): Workflows API - events.
+    - [Workflows Executions](/llms/api/endpoint/workflows/executions/llms.txt): Workflows API - executions.
+    - [Workflows Metrics](/llms/api/endpoint/workflows/metrics/llms.txt): Workflows API - metrics.
+    - [Workflows Runs](/llms/api/endpoint/workflows/runs/llms.txt): Workflows API - runs.
+    - [Workflows Schedules](/llms/api/endpoint/workflows/schedules/llms.txt): Workflows API - schedules.
+
+## Getting started
+
+Full content of this section: /llms/getting-started/llms-full.txt
+
+- [Getting started](/llms/getting-started/llms.txt): Start with Mistral: get a platform overview and follow quickstarts for Vibe Work, Vibe Code, Studio, and Admin.
+- [Platform overview](/llms/getting-started/platform-overview/llms.txt): Three products to use Mistral AI: Vibe for daily work and coding, Studio for the API and Playground, Admin for organization-level control.
+- [Quickstarts](/llms/getting-started/quickstarts/llms.txt): Find a short, hands-on quickstart for Vibe Work, Vibe Code, Studio, inference, or Admin, and complete your first task.
+  - [Admin quickstarts](/llms/getting-started/quickstarts/admin/llms.txt): Create your organization, configure SSO, and set up Workspaces and API keys in the Admin Panel, step by step.
+    - [Configure SSO and domain verification](/llms/getting-started/quickstarts/admin/configure-sso/llms.txt): Verify your domain and set up SAML SSO so team members sign in with your corporate identity provider. ~20 minutes.
+    - [Create your organization](/llms/getting-started/quickstarts/admin/create-organization/llms.txt): Create your organization, configure security policies, and invite your first team member in ~15 minutes.
+    - [Manage workspaces and API keys](/llms/getting-started/quickstarts/admin/manage-workspaces/llms.txt): Create isolated workspaces, generate API keys, and set usage limits for your team. ~10 minutes.
+  - [Studio quickstarts](/llms/getting-started/quickstarts/studio/llms.txt): Create an API key, then build, evaluate, deploy, and observe agents, workflows, apps, search, and audio features in Studio.
+    - [Quickstart: create your first API key](/llms/getting-started/quickstarts/studio/activate-and-generate-api-key/llms.txt): Create a Mistral API key in Studio, store it, and check that it works, in about 5 minutes.
+    - [Build and deploy an agent end to end](/llms/getting-started/quickstarts/studio/build-an-agent-end-to-end/llms.txt): Go from a first Agents SDK agent to a deployed, observed, and improving agent, one Studio quickstart at a time.
+    - [Quickstart: compare models in the playground](/llms/getting-started/quickstarts/studio/test-model-playground/llms.txt): Send a prompt to a Mistral model in the Studio playground, change a parameter, and compare two models, in about 5 minutes.
+  - [Vibe Code quickstarts](/llms/getting-started/quickstarts/vibe-code/llms.txt): Install the Vibe CLI, send your first prompt, and scaffold a project with Vibe Code from the terminal.
+    - [Install the Vibe CLI and send your first prompt](/llms/getting-started/quickstarts/vibe-code/install-cli/llms.txt): Install the Vibe CLI, configure your API key, and send your first prompt from the terminal. ~5 minutes.
+    - [Scaffold a project with Vibe Code](/llms/getting-started/quickstarts/vibe-code/scaffold-a-project/llms.txt): Use Vibe Code to scaffold a new project from a natural-language description, reviewing every change before it's applied. ~10 minutes.
+  - [Vibe Work quickstarts](/llms/getting-started/quickstarts/vibe-work/llms.txt): Run your first task, analyze a dataset, and create your first Skill in Vibe Work, in 5 to 10 minutes each.
+    - [Analyze a dataset](/llms/getting-started/quickstarts/vibe-work/analyze-data/llms.txt): Upload a spreadsheet to Vibe Work and ask questions in plain language. Work writes and runs code to produce tables and charts. ~10 minutes.
+    - [Create your first Skill](/llms/getting-started/quickstarts/vibe-work/create-first-skill/llms.txt): Package a reusable method into a Skill so Vibe Work applies the same procedure every time the task matches. ~10 minutes.
+    - [Run your first Vibe Work task](/llms/getting-started/quickstarts/vibe-work/first-task/llms.txt): Open Vibe Work, run a small multi-step task end-to-end, and review the result. ~5 minutes.
+
+## Models and inference
+
+Full content of this section: /llms/inference/llms-full.txt
+
+- [Models and inference](/llms/inference/llms.txt): Explore model serving, model choice, request behavior, and inference-related API concepts.
+- [Batch Processing](/llms/inference/batch-processing/llms.txt): Run asynchronous inference on large workloads at a 50% discount: prepare and upload a batch, create a job, and retrieve its results.
+- [Conversations](/llms/inference/conversations/llms.txt): Generate answers with Chat Completions or the Responses API, and add vision, reasoning, function calling, structured outputs, and citations.
+  - [Advanced](/llms/inference/conversations/advanced/llms.txt): Reduce the cost and latency of conversation requests with prompt caching and predicted outputs.
+    - [Predicted Outputs](/llms/inference/conversations/advanced/predicted-outputs/llms.txt): Reduce response latency by supplying predictable content, for example when modifying code or editing large texts.
+    - [Prompt caching](/llms/inference/conversations/advanced/prompt-caching/llms.txt): Reuse computed prompt tokens across requests that share a prefix with prompt_cache_key, check cached tokens, and track billing.
+  - [Chat completions](/llms/inference/conversations/chat-completion/llms.txt): Generate text with the Chat Completions API, send chat messages, handle multi-turn conversations, and use OpenAI compatibility.
+    - [Prompting](/llms/inference/conversations/chat-completion/prompting/llms.txt): Write effective prompts for Mistral models with system prompts, structure, formatting, and few-shot examples.
+  - [Citations & References](/llms/inference/conversations/citations/llms.txt): Make models ground their answers in documents or tool results and return citations and references for RAG and agentic applications.
+  - [Function Calling](/llms/inference/conversations/function-calling/llms.txt): Connect Mistral models to your own functions and APIs, and follow the five steps of a function calling exchange.
+  - [Reasoning](/llms/inference/conversations/reasoning/llms.txt): Use reasoning models, set reasoning_effort, and handle thinking chunks in responses, streaming, and multi-turn conversations.
+  - [Responses API](/llms/inference/conversations/responses/llms.txt): Generate text from text, image, and file inputs, stream responses, and call functions with the stateless Responses API.
+  - [Structured Outputs](/llms/inference/conversations/structured-output/llms.txt): Get model outputs in a structured format, with built-in JSON mode or custom structured outputs based on a schema.
+    - [Custom Structured Outputs](/llms/inference/conversations/structured-output/custom/llms.txt): Define a Pydantic, Zod, or JSON schema and make the model return responses that follow that exact JSON structure.
+    - [JSON Mode](/llms/inference/conversations/structured-output/json-mode/llms.txt): Set response_format to json_object so the model always returns a valid JSON object, whatever the prompt.
+  - [Vision](/llms/inference/conversations/vision/llms.txt): Send images to vision-capable models through the Chat Completions API and analyze visual content alongside text.
+- [Deployment](/llms/inference/deployment/llms.txt): Run Mistral models through cloud providers or deploy open-weight models on your own infrastructure.
+  - [Cloud](/llms/inference/deployment/cloud-deployments/llms.txt): Choose a third-party cloud provider to deploy Mistral models: Azure AI, Amazon Bedrock, Vertex AI, Snowflake Cortex, IBM watsonx, or Outscale.
+    - [Amazon Bedrock](/llms/inference/deployment/cloud-deployments/amazon-bedrock/llms.txt): Request access to Mistral models on Amazon Bedrock and query them as fully managed serverless endpoints.
+    - [Azure AI](/llms/inference/deployment/cloud-deployments/azure/llms.txt): Deploy Mistral models on Azure AI as serverless pay-as-you-go endpoints or real-time endpoints, then query them.
+    - [IBM watsonx.ai](/llms/inference/deployment/cloud-deployments/ibm-watsonx/llms.txt): Set up an IBM watsonx project and Service ID, then query Mistral Large with chat completions on IBM watsonx.ai.
+    - [Outscale](/llms/inference/deployment/cloud-deployments/outscale/llms.txt): Deploy a Mistral model from the Outscale marketplace, then query it for chat completion or Codestral fill-in-the-middle completion.
+    - [Snowflake Cortex](/llms/inference/deployment/cloud-deployments/sfcortex/llms.txt): Query Mistral models on Snowflake Cortex as serverless endpoints, using the COMPLETE function in SQL or Python with Snowpark ML.
+    - [Vertex AI](/llms/inference/deployment/cloud-deployments/vertex/llms.txt): Enable Mistral models on Google Cloud Vertex AI and query them as serverless endpoints for chat and fill-in-the-middle completion.
+  - [Self-Deployment](/llms/inference/deployment/local-deployment/llms.txt): Choose an inference engine or infrastructure tool, such as vLLM, TensorRT-LLM, TGI or SkyPilot, to self-deploy Mistral models.
+    - [Deploy with Cerebrium](/llms/inference/deployment/local-deployment/cerebrium/llms.txt): Set up a Cerebrium project, configure its environment and GPU hardware, and run a Mistral model on serverless GPUs.
+    - [Deploy with Cloudflare Workers AI](/llms/inference/deployment/local-deployment/cloudflare/llms.txt): Set up Cloudflare Workers AI to run Mistral models on serverless GPUs across the Cloudflare global network.
+    - [Deploy with SkyPilot](/llms/inference/deployment/local-deployment/skypilot/llms.txt): Write a SkyPilot configuration to deploy a Mistral inference server on any cloud with the pre-built Docker container, then test it.
+    - [Text Generation Inference](/llms/inference/deployment/local-deployment/tgi/llms.txt): Deploy Mistral models with the Text Generation Inference Docker container and query them through chat or generate endpoints.
+    - [TensorRT](/llms/inference/deployment/local-deployment/trt/llms.txt): Build a TensorRT-LLM engine for a Mistral model and deploy it with the Triton inference server and its TensorRT-LLM backend.
+    - [vLLM](/llms/inference/deployment/local-deployment/vllm/llms.txt): Install vLLM and run Mistral models locally in offline or server mode, or deploy them with Docker using a Hugging Face token.
+- [Embeddings](/llms/inference/embeddings/llms.txt): What embeddings are and how the Mistral Embeddings API turns text and code into vectors for retrieval, clustering and classification.
+  - [Code Embeddings](/llms/inference/embeddings/code-embeddings/llms.txt): Generate code embeddings with the Codestral Embed API, and set the output data type and dimension for retrieval and code search.
+  - [Text Embeddings](/llms/inference/embeddings/text-embeddings/llms.txt): Generate text embeddings with the Mistral Embed API and use them for semantic search, clustering and classification.
+- [Labs](/llms/inference/labs/llms.txt): What Labs models are, how to identify them by their labs- prefix, and how to send feedback on these experimental, time-limited models.
+- [Model lifecycle policy](/llms/inference/model-lifecycle/llms.txt): Understand the Labs, Public Preview and General Availability stages, model naming, and the deprecation policy to plan migrations.
+- [Compare models](/llms/inference/model-selection/llms.txt): Compare our models with each other to select the best one for your use case, from pricing to general performance, features, context size, and licensing.
+- [Pricing](/llms/inference/pricing/llms.txt): Pricing for Mistral models, organized by family.
+- [Priority Tier](/llms/inference/priority-tier/llms.txt): Send completion requests with Priority Tier for priority queueing, check which tier served a request, and review access, quotas and billing.
+- [Prompting](/llms/inference/prompting/llms.txt): Write effective prompts for Mistral models with system prompts, structure, formatting, few-shot examples and structured outputs.
+- [Inference quickstarts](/llms/inference/quickstarts/llms.txt): Pick a short quickstart to send a request, call functions, get structured output, analyze an image, create embeddings, or run a batch job.
+  - [Quickstart: analyze an image](/llms/inference/quickstarts/analyze-an-image/llms.txt): Send an image with a question to a Mistral model and get a description, in about 5 minutes.
+  - [Quickstart: call your own functions](/llms/inference/quickstarts/call-your-own-functions/llms.txt): Let a model call a Python function of yours and answer with its result, in about 10 minutes.
+  - [Quickstart: find the closest text with embeddings](/llms/inference/quickstarts/create-embeddings/llms.txt): Turn sentences into embeddings and find the one closest in meaning to a question, in about 5 minutes.
+  - [Quickstart: get structured output](/llms/inference/quickstarts/get-structured-output/llms.txt): Extract a validated Python object from free text with a Pydantic schema, in about 5 minutes.
+  - [Quickstart: run a batch job](/llms/inference/quickstarts/run-a-batch-job/llms.txt): Send a file of requests as one batch job, wait for it, and read the answers, in about 15 minutes.
+  - [Quickstart: send your first API request](/llms/inference/quickstarts/send-your-first-request/llms.txt): Install the Mistral SDK and get your first answer from a Mistral model in Python, TypeScript, or curl, in about 5 minutes.
+- [Regional inference](/llms/inference/regional-inference/llms.txt): Process inference requests in the European Union or the United States through regional endpoints, configured with the SDK or curl.
+- [Sampling](/llms/inference/sampling/llms.txt): Adjust temperature, N, top P, presence penalty and frequency penalty to control how Mistral models generate output.
+- [Mark outputs and check content](/llms/inference/watermarking/llms.txt): Turn on output marking for chat completions, responses, and speech requests, and check whether text or a file carries Mistral output marks.
+
+## Models
+
+- [Models](/llms/models/llms.txt): A list of all our available models, helping you explore their capabilities, performance, trade-offs, and more.
+
+## Resources
+
+Full content of this section: /llms/resources/llms-full.txt
+
+- [Resources](/llms/resources/llms.txt): Find SDKs, release notes, migration guides, glossaries, security advisories, and other references for building with Mistral.
+- [Output marking and detection](/llms/resources/ai-act-output-marking/llms.txt): Learn how Mistral marks AI-generated content to meet AI regulations, including the EU AI Act, which outputs are marked, and how to check whether a file is marked.
+- [Welcome to the Mistral AI Ambassador program](/llms/resources/ambassadors/llms.txt): As our Mistral community continues to grow, we are looking for Mistral experts who are passionate about our models and offerings, and who are committed to giving back to the community and supporting fellow members
+- [Deprecated features](/llms/resources/deprecated/llms.txt): Find the deprecated Mistral features, what replaces them, and the legacy guides kept for reference.
+  - [Fine-tuning API (legacy)](/llms/resources/deprecated/customization/llms.txt): Follow a step-by-step method to customize a model for your application, from defining behavior and evals to tuning and monitoring.
+  - [Fine-tuning](/llms/resources/deprecated/finetuning/llms.txt): Compare fine-tuning with prompting, review common fine-tuning use cases, and find the deprecated fine-tuning services.
+    - [Classifier Factory](/llms/resources/deprecated/finetuning/classifier-factory/llms.txt): Prepare a dataset, create fine-tuning jobs, and use or delete custom classifier models for moderation, intent detection and more.
+    - [Text & Vision Fine-tuning](/llms/resources/deprecated/finetuning/text-vision-finetuning/llms.txt): Prepare datasets, create and manage fine-tuning jobs for text and vision models in Studio or the API, and use the resulting models.
+  - [Moderation & Guardrailing (deprecated)](/llms/resources/deprecated/guardrailing/llms.txt): Review the deprecated moderation model and safe_prompt flag, and migrate to the current moderation service and Custom Guardrails.
+    - [Mistral Moderation 2411](/llms/resources/deprecated/guardrailing/mistral-moderation-2411/llms.txt): Review the policy categories of the deprecated mistral-moderation-2411 model and migrate to mistral-moderation-2603 and moderation_llm_v2.
+    - [Safe Prompt](/llms/resources/deprecated/guardrailing/safe-prompt/llms.txt): Enable the deprecated safe_prompt flag to prepend a guardrail system prompt, and see its results and self-reflection moderation.
+  - [Native reasoning (deprecated)](/llms/resources/deprecated/native-reasoning/llms.txt): Use the deprecated Magistral native reasoning models with chat completions, read their thinking chunks, and migrate from version 2506.
+- [Error glossary](/llms/resources/error-glossary/llms.txt): Look up the HTTP status codes and error codes returned by the Mistral API, what causes them, and how to resolve each one.
+- [Glossary](/llms/resources/glossary/llms.txt): Definitions of key terms used across the Mistral documentation, from agents and embeddings to RAG, OCR, and streaming.
+- [Known limitations](/llms/resources/known-limitations/llms.txt): Check current platform limits such as model context windows, rate limits, file uploads, batch processing, and regional availability.
+- [Supported languages](/llms/resources/languages/llms.txt): See which languages Mistral language models and OCR support with strong expected performance, grouped by region.
+- [MCP](/llms/resources/mcp/llms.txt): Connect any MCP client to Mistral Studio with your API key.
+- [Migration guides](/llms/resources/migration-guides/llms.txt): Migrate to Mistral from OpenAI or self-hosted Llama with minimal code changes.
+- [Observability integrations](/llms/resources/observability-integrations/llms.txt): Connect Mistral traces, evaluations, and feedback to third-party observability tools.
+- [SDK Clients](/llms/resources/sdks/llms.txt): Install and use the official Python and TypeScript SDK clients for the Mistral API, or find third-party SDKs in other languages.
+
+## Mistral crawlers
+
+- [Mistral crawlers](/llms/robots/llms.txt): What the MistralAI-User, MistralAI-Index, and MistralAI-Training crawlers do, and how to manage them in your robots.txt file.
+
+## Studio
+
+Full content of this section: /llms/studio/llms-full.txt
+
+- [Studio](/llms/studio/llms.txt): Build agents, workflows, and apps on shared components, deploy them in production, and improve them on real usage.
+- [Managed Agents](/llms/studio/agents/llms.txt): Build autonomous agents that work for hours or days, survive crashes and stay under your control, then deploy them with Studio.
+  - [Tools](/llms/studio/agents/agent-tools/llms.txt): Give agents built-in tools such as web search, code execution, and image generation, or your own functions, to act beyond their knowledge.
+    - [Code Interpreter](/llms/studio/agents/agent-tools/code-interpreter/llms.txt): Create an agent that runs code in an isolated container for data analysis, graphs, and math, and read the output of each execution.
+    - [Function Calling](/llms/studio/agents/agent-tools/function-calling/llms.txt): Define a function with a JSON schema, give it to an agent, and return the function result to the conversation.
+    - [Image Generation](/llms/studio/agents/agent-tools/image-generation/llms.txt): Create an agent with the built-in image generation tool, generate images in conversations, and download them from their file IDs.
+    - [Websearch](/llms/studio/agents/agent-tools/websearch/llms.txt): Create an agent that searches the web for recent information, read its output, and restrict searches with domain filtering.
+  - [Agents & Conversations](/llms/studio/agents/agents-api/llms.txt): Create and manage agents with their own instructions and tools, and keep the history of interactions with them in conversations.
+  - [What are AI agents?](/llms/studio/agents/deprecated/llms.txt): Historical Agents API overview, tools, cookbooks, and model information, preserved for existing integrations.
+  - [Examples](/llms/studio/agents/examples/llms.txt): Complete programs you can run and adapt, and cookbooks of smaller patterns. Start with Mini Vibe, the QA swarm and the suspicious payment review.
+    - [Cookbooks](/llms/studio/agents/examples/cookbooks/llms.txt): Copy short patterns for Managed Agents: hooks, approvals, session clients, connectors, and agents that work together.
+      - [Stop, re-run and answer a turn by id from another kernel](/llms/studio/agents/examples/cookbooks/answer-by-id/llms.txt): A dependency upgrade prepared in a notebook. A stop that leaves the turn running, the same turn back from a re-run cell, the edit's approval answered from another kernel with only its ids, and a report cell run twice.
+      - [Use one shared API key for a connector (Tavily web search)](/llms/studio/agents/examples/cookbooks/deployment-identity-agent/llms.txt): A web-research agent whose Tavily connector uses one key stored for the workspace, so the agent acts for nobody and needs no hardening.
+      - [Triage a repository's open issues with one agent per issue](/llms/studio/agents/examples/cookbooks/issue-triage-swarm/llms.txt): One agent per open issue, 300 in all, working together through a message board that you watch live. They post a summary of each issue, then flag the duplicates, and an editor writes the triage report.
+      - [Show live progress from a hook](/llms/studio/agents/examples/cookbooks/live-progress/llms.txt): A hook pushes each finished step of an agent to a progress bar in your app, from your process or from an agent deployed with Studio.
+      - [Stop an agent that repeats itself](/llms/studio/agents/examples/cookbooks/loop-breaker/llms.txt): A hook that stops an agent from calling the same tool over and over, by counting its calls in each turn.
+      - [Turn off web search once an agent reads private data](/llms/studio/agents/examples/cookbooks/private-data-guard/llms.txt): A bank's support agent can read customer accounts and search the web. Once a session has read an account, a stateful hook refuses every later web search in that session, so account data the agent has read cannot leave the bank in a search query.
+      - [Several clients on one session: live views and approvals](/llms/studio/agents/examples/cookbooks/several-clients/llms.txt): A desktop view and a web view watch one session, show its approvals, race to answer one, and reload without showing anything twice.
+      - [Slack bot: one session per thread](/llms/studio/agents/examples/cookbooks/slack-bot/llms.txt): A chat bot keeps one session per Slack thread, binds it by id in every handler, and resumes from a stored cursor after a restart.
+      - [Validate structured output with a hook](/llms/studio/agents/examples/cookbooks/structured-output-hook/llms.txt): Validate the agent's final response with a Pydantic model, and make the agent correct it.
+      - [One approval policy for every subagent](/llms/studio/agents/examples/cookbooks/subagent-approvals/llms.txt): A lead agent starts a tester and a docs writer; one approval policy on the lead's session answers for all of them.
+    - [Majordome: a personal assistant that messages you first](/llms/studio/agents/examples/majordome/llms.txt): An always-on assistant on Telegram or in your terminal. Five times a day it reads your mail and calendar, speaks only when something needs you, and each write waits for your tap.
+    - [Mini Vibe: a coding agent in your terminal and your browser](/llms/studio/agents/examples/mini-vibe/llms.txt): A minimal Mistral Vibe. Type a task in your repository, approve its commands from the terminal or a browser tab, and steer it while it works.
+    - [Mission: an agent and its builders build jq from its manual, scored on jq's own tests](/llms/studio/agents/examples/mission/llms.txt): A planner agent builds jq in Python from the jq manual, milestone after milestone, with builder subagents in parallel. A hook scores each milestone on jq's own test suite, kept out of the agents' workspace, and a judge decides when to stop.
+    - [PR reviewer as a GitHub Action: a typed review, and the PR's tests without secrets](/llms/studio/agents/examples/pr-reviewer/llms.txt): A GitHub Action reviews each pull request with an agent and posts the review. Reads run, a push is denied, and the PR's tests run in a separate workflow, without secrets.
+    - [Build a private repository cleanup agent](/llms/studio/agents/examples/private-repository-cleanup-agent/llms.txt): Give a coding agent access to one private GitHub repository and let it open a cleanup pull request.
+    - [Build a Slack feedback triage bot](/llms/studio/agents/examples/slack-feedback-triage-bot/llms.txt): Connect Slack, a Mistral agent served from your computer, and Linear to triage product feedback automatically.
+    - [Review a suspicious payment with an agent and an analyst](/llms/studio/agents/examples/suspicious-payment-review/llms.txt): An agent reviews a transaction monitoring alert, reads what it needs on its own, and waits for an analyst before it opens a case file.
+    - [QA swarm: 60 agents test jq 1.6 and check each other's bugs](/llms/studio/agents/examples/swarm/llms.txt): Sixty agents test jq 1.6, each in its own Docker sandbox. They post their findings on a shared message board, a second agent tries to reproduce each one, and a coordinator agent runs the rounds until every slice of jq is covered.
+    - [Build a Telegram weather bot](/llms/studio/agents/examples/telegram-weather-bot/llms.txt): Build a French-speaking weather agent, connect it to Telegram, and deploy it to Mistral.
+    - [Build a used car finder with the Agents SDK](/llms/studio/agents/examples/used-car-finder/llms.txt): Rank used cars by what they cost to own, and have an agent vet every listing before you see it.
+  - [Get started](/llms/studio/agents/getting-started/llms.txt): Discover Managed Agents, build and chat with a first agent, deploy it with Studio, and move code from the Agents API.
+    - [Deploy your agent](/llms/studio/agents/getting-started/deploy-it/llms.txt): Deploy the Quickstart's agent, Mistral-managed with mistral agents deploy, chat with it, and call it from your app.
+    - [Feature highlights](/llms/studio/agents/getting-started/feature-highlights/llms.txt): What Managed Agents does, each feature in a few lines of Python.
+    - [Feedback](/llms/studio/agents/getting-started/feedback/llms.txt): Report a bug, ask a question or share an idea about Managed Agents on the Mistral Discord.
+    - [Move from the Agents API](/llms/studio/agents/getting-started/from-agents-api/llms.txt): Move code from the Agents and Conversations API (client.beta.agents, client.beta.conversations) to the Agents SDK, one concept at a time.
+    - [Quickstart](/llms/studio/agents/getting-started/quickstart/llms.txt): Create an agent project, run its agent in your own process, chat with it, and give it a second tool.
+  - [Handoffs](/llms/studio/agents/handoffs/llms.txt): Build agentic workflows in which agents hand tasks or whole conversations over to other agents mid-action.
+  - [Learn](/llms/studio/agents/learn/llms.txt): Understand the parts of a managed agent: its definition, environment, sessions, runs, run modes, and subagents.
+    - [What an agent is](/llms/studio/agents/learn/agent/llms.txt): An agent is a model and a harness, configured with instructions and capabilities such as tools, connectors and skills.
+      - [Approvals](/llms/studio/agents/learn/agent/approvals/llms.txt): Choose which tool calls ask for approval, answer them from your program, and leave the rest to a person.
+      - [Configuring the agent](/llms/studio/agents/learn/agent/configuring-the-agent/llms.txt): Set the agent's model, name and instructions, how much it reasons and how many steps a turn can take, and see every argument of agents.Agent(...).
+      - [Connectors and MCP](/llms/studio/agents/learn/agent/connectors/llms.txt): Connect the agent to external services through Mistral connectors or your own MCP servers.
+      - [Guardrails](/llms/studio/agents/learn/agent/guardrails/llms.txt): Block a tool call your policy forbids, before any hook or tool runs.
+      - [Secrets](/llms/studio/agents/learn/agent/secrets/llms.txt): Give your tools a credential without putting its value in your code.
+      - [Skills](/llms/studio/agents/learn/agent/skills/llms.txt): Give the agent instructions it loads only when a task needs them, from your project or the AI Registry.
+      - [Structured output](/llms/studio/agents/learn/agent/structured-output/llms.txt): Get the agent's answer back as a Pydantic model instead of text.
+      - [Tools](/llms/studio/agents/learn/agent/tools/llms.txt): Turn your Python functions into tools the agent calls, and decide what the model reads when one fails.
+    - [Environment](/llms/studio/agents/learn/environment/llms.txt): Give the agent a computer to run shell commands, edit files and run Python, and choose what that computer can reach.
+      - [Local sandboxes](/llms/studio/agents/learn/environment/local-sandboxes/llms.txt): Run the agent's commands on your own machine, in development and CI - in a Docker container, an in-process Bash interpreter, or directly on the host.
+      - [Mistral sandbox](/llms/studio/agents/learn/environment/mistral-sandbox/llms.txt): Run each session in its own Linux container on Mistral Cloud, with the cloud_user role, and control its size and lifetime.
+      - [Network access](/llms/studio/agents/learn/environment/network/llms.txt): Choose the outbound connections a sandbox may open, and the credentials it adds to them without the sandbox seeing their values.
+      - [Sandbox hooks](/llms/studio/agents/learn/environment/sandbox-hooks/llms.txt): Seed a sandbox's workspace when it is created, and save what the agent produced when the session closes.
+      - [Sandbox setup](/llms/studio/agents/learn/environment/sandbox-setup/llms.txt): Install tools in the sandbox with an image or a setup script, and set a git identity.
+    - [Subagents](/llms/studio/agents/learn/multiagent/llms.txt): Hand parts of a job to subagents that run side by side on their own tasks, and get their reports back in the parent.
+      - [Configure subagents](/llms/studio/agents/learn/multiagent/configure-subagents/llms.txt): What a subagent inherits from its parent, how to give it its own tools, and how a subagent starts subagents of its own.
+      - [Approvals across subagents](/llms/studio/agents/learn/multiagent/subagent-approvals/llms.txt): One approval handler answers the parent's and every subagent's approvals, and a Blocked result lists the open approvals of the whole tree.
+    - [Runs](/llms/studio/agents/learn/runs/llms.txt): Choose how your program runs an agent's turn: one agent.run() call, a run stepper on a session, a session app, or callbacks.
+      - [One call: agent.run()](/llms/studio/agents/learn/runs/agent-run/llms.txt): Do one task in one call, and read how it ended from the turn's record.
+      - [Callbacks](/llms/studio/agents/learn/runs/callbacks/llms.txt): Answer the questions a turn asks your program, approvals, client tool calls and sign-ins, from a run or from a session app.
+      - [Build a session app](/llms/studio/agents/learn/runs/channel/llms.txt): Watch a session from a view, and send it a person's messages, approvals and interrupts.
+      - [Step through a session](/llms/studio/agents/learn/runs/run-stepper/llms.txt): Step a turn through its approvals, and send several messages to one session.
+    - [Sessions](/llms/studio/agents/learn/sessions/llms.txt): Start a session, find it again by its id, and set it up with inputs, overrides and an idempotency key.
+      - [Events](/llms/studio/agents/learn/sessions/events/llms.txt): Follow a turn step by step while it runs, replay a session's events, and continue from a stored cursor.
+      - [History entries](/llms/studio/agents/learn/sessions/history-entries/llms.txt): Read a turn's entries, and start a session from an earlier conversation.
+      - [Turns and the turn record](/llms/studio/agents/learn/sessions/turns/llms.txt): Start a turn in a session, wait for it, and read how it ended from the turn's record.
+    - [Run modes](/llms/studio/agents/learn/where-it-runs/llms.txt): Compare local, self-hosted, and Mistral-managed execution and durable sessions.
+      - [Agent lifecycle](/llms/studio/agents/learn/where-it-runs/agent-lifecycle/llms.txt): Try, list, update, inspect logs for, and shut down served or deployed agents.
+      - [Let Mistral host the agent: mistral agents deploy](/llms/studio/agents/learn/where-it-runs/deploy/llms.txt): Build a pushed GitHub commit and deploy its agent on Mistral with secrets and tracing.
+      - [Run an agent in your process](/llms/studio/agents/learn/where-it-runs/local-runtime/llms.txt): Run sessions and tools in your own process and manage local sandbox lifetime.
+      - [Deploy on your own infrastructure: mistral agents serve](/llms/studio/agents/learn/where-it-runs/serve/llms.txt): Register an agent and run its worker on your own infrastructure.
+      - [Session lifecycle and listing](/llms/studio/agents/learn/where-it-runs/session-lifecycle/llms.txt): Find, list, cancel, and configure the lifetime of sessions stored by Mistral.
+  - [The whole API on one page](/llms/studio/agents/reference/llms.txt): Every Python call of the Agents SDK on one page, by what you want to do.
+    - [Agent](/llms/studio/agents/reference/agent/llms.txt): The `Agent` and what it is built from.
+    - [Approvals and sign-ins](/llms/studio/agents/reference/approvals/llms.txt): How a program answers the approvals and the connector sign-ins of a turn.
+    - [CLI reference](/llms/studio/agents/reference/cli/llms.txt): Create, run, deploy, and operate Agents SDK agents with the Mistral CLI.
+    - [Connectors and MCP](/llms/studio/agents/reference/connectors-and-mcp/llms.txt): Give the agent Mistral connectors and remote MCP servers.
+    - [Errors](/llms/studio/agents/reference/errors/llms.txt): The errors the SDK raises, with their bases.
+    - [Events and history entries](/llms/studio/agents/reference/events-and-entries/llms.txt): The events that `iter_events` and `on_event` give, and the entries of a session's history.
+    - [Experimental](/llms/studio/agents/reference/experimental/llms.txt): The names in `mistralai.agents.experimental`, and the warning some features give.
+    - [Hooks and contexts](/llms/studio/agents/reference/hooks-and-contexts/llms.txt): Hooks that change the agent loop, the contexts your code gets, and the helpers that give the same values when a deployed agent runs the loop again.
+    - [Listing, Client and local runtime](/llms/studio/agents/reference/listing-and-client/llms.txt): List the sessions of a host, hold your own connection settings in a `Client`, and scope the local sessions of a program.
+    - [Sandboxes](/llms/studio/agents/reference/sandboxes/llms.txt): Where the agent's commands and files run, and the network policy of a sandbox.
+    - [Session and Turn](/llms/studio/agents/reference/session-and-turn/llms.txt): The handles of a session and of its turns, and what a turn takes as input.
+    - [Testing](/llms/studio/agents/reference/testing/llms.txt): Run an agent against a scripted model in your tests.
+    - [Tools and client tools](/llms/studio/agents/reference/tools/llms.txt): Tools that run where the agent runs, and client tools, answered through a callback, not within the session.
+    - [Turn records](/llms/studio/agents/reference/turn-records/llms.txt): What a read or a wait of a turn returns.
+- [Apps overview](/llms/studio/apps/llms.txt): Build and deploy an application with agents, workflows, and a user interface.
+  - [Available capabilities](/llms/studio/apps/capabilities/llms.txt): The capabilities you can add to a Studio app, and the presets that select them.
+    - [Selecting capabilities](/llms/studio/apps/capabilities/selecting-capabilities/llms.txt): Choose a preset, select components interactively, or specify capabilities explicitly.
+  - [Deploy an app](/llms/studio/apps/deploy/llms.txt): Deploy a tested Git commit to Studio with mistral deploy.
+  - [Develop locally](/llms/studio/apps/local-development/llms.txt): Iterate on an app locally with the Mistral CLI dev stack and a coding agent.
+  - [Publish to Vibe](/llms/studio/apps/publish-to-vibe/llms.txt): Make a deployed app available in Vibe.
+  - [Quickstart: build your first app](/llms/studio/apps/quickstart/llms.txt): Create, run, and deploy an app with the Mistral CLI.
+- [Voice](/llms/studio/audio/llms.txt): Transcribe speech, generate expressive voices, and build real-time voice agents with Mistral's Voxtral audio models.
+  - [Audio in chat completions](/llms/studio/audio/audio-in-chat/llms.txt): Summarize, question, translate, and extract structured data from a recording by sending the audio in a chat completions request.
+  - [Concepts](/llms/studio/audio/concepts/llms.txt): Understand how each part of the Mistral audio stack works: modes, latency, turns, vocabulary, speakers, and voices.
+    - [Custom vocabulary](/llms/studio/audio/concepts/custom-vocabulary/llms.txt): Why names, drugs, and product terms come out wrong in transcription and in generated speech, and the hint that fixes each direction: context biasing for spelling, custom pronunciation for sound.
+    - [Latency](/llms/studio/audio/concepts/latency/llms.txt): What latency means in each Mistral audio mode, the delays it adds up, and how to measure it and weigh speed against quality.
+    - [Offline and realtime audio](/llms/studio/audio/concepts/offline-and-realtime/llms.txt): The two ways Mistral processes audio: recorded audio in a single request, or live audio in a streaming session, and what changes between them.
+    - [Speakers and diarization](/llms/studio/audio/concepts/speakers-and-diarization/llms.txt): What diarization tells you about who spoke when, how reference clips turn anonymous speaker labels into known speakers, and what overlapping speech means for your interface.
+    - [Turns and turn-taking](/llms/studio/audio/concepts/turns/llms.txt): How Voxtral decides when someone has finished speaking, why it matters for live transcription and voice agents, and the trade-off between cutting people off and answering late.
+    - [Voices](/llms/studio/audio/concepts/voices/llms.txt): What a voice is in Mistral speech generation, the kinds of voices you can use, and the difference between choosing a voice and directing how it speaks.
+  - [Audio](/llms/studio/audio/deprecated/llms.txt): Transcribe speech, generate expressive voices, and build real-time voice agents with Mistral's Voxtral audio models.
+    - [Speech Transcription](/llms/studio/audio/deprecated/speech-to-text/llms.txt): Choose between Voxtral Mini Transcribe V2 for batch transcription and Voxtral Realtime for live speech-to-text.
+      - [Offline Transcription](/llms/studio/audio/deprecated/speech-to-text/offline-transcription/llms.txt): Transcribe audio files with Voxtral, or chat about audio with instruction-following models, including OpenAI SDK compatibility.
+      - [Realtime](/llms/studio/audio/deprecated/speech-to-text/realtime-transcription/llms.txt): Transcribe audio as it is spoken over a WebSocket connection, tune the target delay, and build a live transcription app.
+        - [Client authentication](/llms/studio/audio/deprecated/speech-to-text/realtime-transcription/client-auth/llms.txt): Mint short-lived realtime tokens on your server so that browser clients can run realtime transcription without your API key.
+    - [Text to Speech](/llms/studio/audio/deprecated/text-to-speech/llms.txt): What Voxtral TTS offers: zero-shot voice cloning from a short audio prompt, multilingual speech, and streaming output.
+      - [Speech Generation](/llms/studio/audio/deprecated/text-to-speech/speech/llms.txt): Generate speech from text with a saved voice or a reference audio clip, and follow best practices for prompts and audio formats.
+      - [Voices](/llms/studio/audio/deprecated/text-to-speech/voices/llms.txt): Save audio samples as reusable voices, then create, list, get, update, delete, and sample them by voice ID.
+  - [Migrate from Voxtral 2](/llms/studio/audio/migrate-from-voxtral-2/llms.txt): Move from the Voxtral 2 audio models to Voxtral 3: model names, breaking changes, and a migration checklist.
+  - [Specs and limits](/llms/studio/audio/specs-and-limits/llms.txt): Look up the languages, audio formats, and request limits of Mistral audio models and APIs.
+    - [Audio formats](/llms/studio/audio/specs-and-limits/audio-formats/llms.txt): Accepted input formats and available output formats across transcription, speech generation, audio in chat, and voice agents.
+    - [Languages](/llms/studio/audio/specs-and-limits/languages/llms.txt): How each Voxtral 3 model handles languages for transcription, speech generation, and translation, and where to find its supported languages.
+    - [Limits](/llms/studio/audio/specs-and-limits/limits/llms.txt): Size, duration, and value limits for audio requests and sessions, and what happens when you go over them.
+  - [Speech to Text](/llms/studio/audio/speech-to-text/llms.txt): Choose the right transcription model, mode, and configuration.
+    - [Context bias: keyphrases and free-form text](/llms/studio/audio/speech-to-text/bias-context-and-vocabulary/llms.txt): Fix jargon, product names, and domain terms with keyphrases and free-form text.
+    - [Diarize speakers](/llms/studio/audio/speech-to-text/diarize-speakers/llms.txt): Label who speaks in a recorded file or a live session, read the speaker labels, and name known speakers with reference clips.
+    - [Speech to Text quickstarts](/llms/studio/audio/speech-to-text/quickstarts/llms.txt): Make a first transcription call: transcribe a recorded audio file, or stream live audio and get the text in realtime.
+      - [Quickstart: transcribe an audio file](/llms/studio/audio/speech-to-text/quickstarts/transcribe-a-file/llms.txt): Turn an audio file into accurate text with a single API call.
+      - [Quickstart: transcribe speech in realtime](/llms/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime/llms.txt): Stream live audio and get a transcript with low latency.
+    - [File transcription](/llms/studio/audio/speech-to-text/transcribe-files/llms.txt): Transcribe recorded audio: send a file, a URL, or an uploaded file, pin the language, get segment timestamps, and stream the response.
+    - [Realtime transcription](/llms/studio/audio/speech-to-text/transcribe-in-realtime/llms.txt): Transcribe live audio over a WebSocket session: the session lifecycle, its settings, the events to read, and how to trade speed for accuracy.
+    - [Speech to Text troubleshooting](/llms/studio/audio/speech-to-text/troubleshooting/llms.txt): The errors that transcription requests and realtime sessions return, the usual causes of a poor or missing transcript, and the setting that fixes each one.
+    - [Turn detection](/llms/studio/audio/speech-to-text/turn-detection/llms.txt): Enable end-of-turn detection in realtime transcription, read the turn events and their timing against the text, and tune the thresholds.
+  - [Text to Speech](/llms/studio/audio/text-to-speech/llms.txt): Choose the speech generation mode, model, and features that fit your application.
+    - [Custom pronunciation](/llms/studio/audio/text-to-speech/custom-pronunciation/llms.txt): Force the pronunciation of brand names, product names, and jargon with custom phonemes.
+    - [Emotion and pace tags](/llms/studio/audio/text-to-speech/emotion-tags/llms.txt): Change the emotion and the speaking rate of part of the text with inline tags in the speech input.
+    - [Speech generation](/llms/studio/audio/text-to-speech/generate-speech/llms.txt): Turn text into audio with control over voice, format, and expressiveness.
+    - [Quickstart: generate speech](/llms/studio/audio/text-to-speech/quickstarts/llms.txt): Convert text into natural speech and play it back with one API call.
+    - [Speak in realtime](/llms/studio/audio/text-to-speech/speak-in-realtime/llms.txt): Speak text as it's written over a WebSocket session: the session lifecycle, its settings, the events to send and read, and how to run multiple generations in one connection.
+    - [Stream speech](/llms/studio/audio/text-to-speech/stream-speech/llms.txt): Stream the audio of a speech request as it's generated, play it before the whole file is ready, and measure the time to first audio.
+    - [Style instructions](/llms/studio/audio/text-to-speech/style-instructions/llms.txt): Steer the delivery of the whole speech output with a short free-form instruction.
+    - [Text to Speech troubleshooting](/llms/studio/audio/text-to-speech/troubleshooting/llms.txt): The errors that speech requests return, the usual causes of speech that sounds wrong, flat, cut short, or slow to start, and the setting that fixes each one.
+    - [Voice cloning](/llms/studio/audio/text-to-speech/voice-cloning/llms.txt): Clone a voice from a short recording, for one request or saved in your workspace.
+    - [Voices](/llms/studio/audio/text-to-speech/voices/llms.txt): Browse the preset voices and manage the voices saved in your workspace through the API.
+  - [Voice agents](/llms/studio/audio/voice-agents/llms.txt): Real-time bidirectional voice conversations through the Voice Agents SDK: microphone capture, STT, LLM, TTS, and playback handled by the SDK.
+    - [Create and manage agents](/llms/studio/audio/voice-agents/agents/llms.txt): Save and version agent configurations, then start sessions from them.
+    - [Audio interface](/llms/studio/audio/voice-agents/audio-interface/llms.txt): How a voice agent captures and plays audio in Python and Node.js, how to tune the default audio interface, write your own, or send and receive raw audio.
+    - [Browser (TypeScript) guide](/llms/studio/audio/voice-agents/browser/llms.txt): Run voice agents in the browser with a server-assisted session.
+    - [Agent configuration](/llms/studio/audio/voice-agents/configuration/llms.txt): The Mistral client and the audio.sessions.init() options — agent configuration vs session runtime.
+    - [Custom audio interfaces](/llms/studio/audio/voice-agents/custom-audio/llms.txt): Take control of audio I/O: subclass the interface, or send and receive raw audio manually.
+    - [Quickstart: build a voice agent](/llms/studio/audio/voice-agents/quickstarts/llms.txt): Run a voice conversation with an agent from your terminal in a few steps.
+    - [Manage agent sessions](/llms/studio/audio/voice-agents/sessions/llms.txt): Session lifecycle, the event model, and error handling for production voice agents.
+    - [Telephony (SIP)](/llms/studio/audio/voice-agents/telephony/llms.txt): Answer phone calls with your voice agent over SIP. Available to enterprise customers.
+    - [Tools](/llms/studio/audio/voice-agents/tools/llms.txt): Give the agent web search, document libraries, connectors, and your own client-side functions — with fillers.
+    - [Webhooks](/llms/studio/audio/voice-agents/webhooks/llms.txt): Receive signed call lifecycle events — call started, ended, failed — on your endpoint.
+- [Choose what to build](/llms/studio/choose-what-to-build/llms.txt): Decide between an agent, a workflow, and an app for each part of your process, and see how they combine.
+- [All components](/llms/studio/components/llms.txt): Every Studio component, grouped by step of the loop, and where to start with each.
+- [Concepts](/llms/studio/concepts/llms.txt): The recommended loop for building and improving a Studio system, the components that serve each stage, and how they combine.
+- [Connectors](/llms/studio/connectors/llms.txt): Register MCP servers as connectors so that models can discover and call their tools in conversations and agents.
+  - [Human-in-the-loop](/llms/studio/connectors/confirmation/llms.txt): Require approval before sensitive tool calls run, then approve or deny them with the REST API or the Python SDK.
+  - [Use connectors in conversations](/llms/studio/connectors/conversations/llms.txt): Attach a connector to a conversation, filter its tools, combine it with built-in tools, and add it to an agent.
+  - [Debug connectors](/llms/studio/connectors/debugger/llms.txt): Test an MCP server in the Connectors Debugger before you register it, and troubleshoot reachability, authentication, and tool errors.
+  - [HTTP connectors](/llms/studio/connectors/http-connectors/llms.txt): Connect agents and workflows to a service through its web API by importing its OpenAPI specification.
+  - [Manage connectors](/llms/studio/connectors/management/llms.txt): Create, connect, list, update, and delete connectors, and list the tools that each connector exposes.
+  - [Providers](/llms/studio/connectors/providers/llms.txt): See how Vibe Connectors access Google and Microsoft 365 data: services, scopes, consent, and data handling.
+    - [Google](/llms/studio/connectors/providers/google/llms.txt): How Vibe by Mistral AI uses Google APIs: scopes, data access, and privacy details for Gmail, Google Calendar, Google Drive, Google BigQuery, and Google Workspace.
+    - [Microsoft](/llms/studio/connectors/providers/microsoft/llms.txt): How Vibe by Mistral AI uses Microsoft 365 APIs: delegated permissions, scopes, data access, and privacy details for Outlook, Outlook Calendar, SharePoint, and Microsoft Teams.
+  - [Quickstart: add a connector](/llms/studio/connectors/quickstart/llms.txt): Register a public MCP server as a connector, connect it, list its tools, and call one, in about 10 minutes.
+  - [Direct tool calling](/llms/studio/connectors/tool-calling/llms.txt): Call an MCP tool of a connector directly, without a model or conversation, and chain several tool calls in a pipeline.
+- [Deployments](/llms/studio/deployments/llms.txt): Run agents, workflows, and apps in production: locally for development, self-hosted on your infrastructure, or managed by Mistral.
+  - [Introduction](/llms/studio/deployments/managed/llms.txt): Mistral runs your agents, workflows, and apps for you: nothing to host.
+    - [Deploy apps with managed deployments](/llms/studio/deployments/managed/apps/llms.txt): Build and deploy an app from a pushed Git commit with mistral deploy.
+    - [Managed deployments](/llms/studio/deployments/managed/workflows/llms.txt): Deploy a workflow worker from a GitHub repository. Mistral Cloud builds the image and runs the worker for you.
+      - [Quickstart: deploy a workflow to Mistral](/llms/studio/deployments/managed/workflows/getting-started/llms.txt): Scaffold a Workflows project with the Mistral CLI, push it to GitHub, and let Mistral Cloud build and run the worker for you.
+      - [How it works](/llms/studio/deployments/managed/workflows/how-it-works/llms.txt): What Mistral Cloud does to your worker container: service account, Dockerfile entrypoint, and injected environment variables.
+      - [Quotas](/llms/studio/deployments/managed/workflows/quotas/llms.txt): Concurrent managed deployment caps per plan, and instance sizing.
+      - [Secrets](/llms/studio/deployments/managed/workflows/secrets/llms.txt): Bind workspace secrets to a managed deployment, available at build and at runtime.
+      - [Troubleshooting](/llms/studio/deployments/managed/workflows/troubleshooting/llms.txt): Common managed deployment failures, and how to reproduce a build locally.
+  - [Introduction](/llms/studio/deployments/self-hosted/llms.txt): Run agents, workflows, and apps on your own infrastructure, with Mistral orchestration.
+    - [Hardened deployments](/llms/studio/deployments/self-hosted/hardened-workflows/llms.txt): Restrict workflow registration to authorized users and service accounts with pins, as required for on-behalf-of workflows.
+    - [Self-host workflows](/llms/studio/deployments/self-hosted/workflows/llms.txt): Run workflow workers on your own infrastructure, grouped into named deployments.
+- [Document AI](/llms/studio/document-processing/llms.txt): Process documents with OCR and extract structured data through the OCR endpoint, using the OCR processor, annotations, and Document QnA.
+  - [Annotations](/llms/studio/document-processing/annotations/llms.txt): Extract structured JSON from documents with bbox and document annotations, using a format you define in your OCR request.
+  - [Document AI OCR processor](/llms/studio/document-processing/basic-ocr/llms.txt): Extract text, tables, headers, footers, and blocks from PDFs and images with the OCR processor, and read confidence scores.
+  - [Document AI QnA](/llms/studio/document-processing/document-qna/llms.txt): Ask questions in natural language about a document by combining OCR with a language model through the chat completions API.
+- [Governance](/llms/studio/governance/llms.txt): Workspaces, roles, workload identities, credentials, data handling, guardrails, limits, and audit: what platform teams set once for every Studio project.
+  - [Content marking in Studio](/llms/studio/governance/content-marking/llms.txt): Understand how Studio uses output marking to identify AI-generated speech, what the Content Credentials contain, and how to check a file.
+- [Mistral CLI](/llms/studio/mistral-cli/llms.txt): Install and use the Mistral command-line tools.
+  - [CLI reference](/llms/studio/mistral-cli/cli-reference/llms.txt): Mistral CLI commands and flags.
+  - [Quickstart: install the Mistral CLI and create a project](/llms/studio/mistral-cli/quickstart/llms.txt): Install the Mistral CLI, sign in to your workspace, and scaffold your first workflows project, in about 5 minutes.
+  - [Telemetry](/llms/studio/mistral-cli/telemetry/llms.txt): What the Mistral CLI collects, how telemetry is delivered, and how to opt out.
+- [Observability](/llms/studio/observability/llms.txt): Trace, debug, and evaluate your AI applications in Mistral Studio with distributed tracing, offline evaluations, and online evaluations.
+  - [Offline evaluations](/llms/studio/observability/evaluations/llms.txt): Run offline evaluations on your LLM pipelines with the Evaluation SDK: define a dataset, a task, and scorers, then review results in Studio.
+    - [Advanced guides](/llms/studio/observability/evaluations/advanced-guides/llms.txt): Go further with the Evaluation SDK: context objects, several evaluators, run-level metrics, local runs, retries, and rescoring.
+      - [Use context objects](/llms/studio/observability/evaluations/advanced-guides/context-objects/llms.txt): Reference for the typed context objects passed to tasks, scorers, run evaluators, and metadata callbacks.
+      - [Set how values display](/llms/studio/observability/evaluations/advanced-guides/display-format/llms.txt): Use Display on an evaluator to show its scores and statistics in Studio as percents, integers, or numbers with a unit.
+      - [Iterate locally](/llms/studio/observability/evaluations/advanced-guides/local-mode/llms.txt): Run evaluations with local=True to skip uploading results to Studio during development.
+      - [Multiple evaluators](/llms/studio/observability/evaluations/advanced-guides/multiple-evaluators/llms.txt): Pass several evaluators to a single run and get independent statistics for each metric.
+      - [Reduce variance with multiple generations](/llms/studio/observability/evaluations/advanced-guides/num-generations/llms.txt): Run a non-deterministic task several times per record with num_generations to reduce variance.
+      - [Rescore persisted runs](/llms/studio/observability/evaluations/advanced-guides/rescoring/llms.txt): Score outputs already persisted in Studio with evaluation.rescore(), without re-running the task.
+      - [Retry failed records](/llms/studio/observability/evaluations/advanced-guides/retry-failed-records/llms.txt): Retry only the failed records of an evaluation run and patch the results in place.
+      - [Use run-level evaluators](/llms/studio/observability/evaluations/advanced-guides/run-evaluators/llms.txt): Use run evaluators to compute global assertions and aggregate metrics over all records of a run.
+    - [Evaluate Agents SDK agents](/llms/studio/observability/evaluations/agents/llms.txt): Evaluate an agent built with the Agents SDK by passing it as an AgentSystem, test variants with overrides, optimize it, and evaluate a deployed agent.
+    - [API reference](/llms/studio/observability/evaluations/api-reference/llms.txt): Reference for the Evaluation SDK's core types and the evaluation.run() entry point.
+    - [Datasets](/llms/studio/observability/evaluations/datasets/llms.txt): Build the test cases that drive an offline evaluation, from Python dicts or Studio datasets.
+    - [Evaluators](/llms/studio/observability/evaluations/evaluators/llms.txt): Define evaluators that score each record of a run with a scorer function, an optional description, and a goal.
+    - [Set goals](/llms/studio/observability/evaluations/goals/llms.txt): Set pass/fail goals on evaluator scores and see PASS or FAIL verdicts in the terminal and in Studio.
+    - [Limits](/llms/studio/observability/evaluations/limits/llms.txt): Limits enforced by the evaluations API, what happens when you exceed them, and how to restructure an evaluation.
+    - [Optimize prompts and parameters](/llms/studio/observability/evaluations/optimization/llms.txt): Automatically search for the best prompt or parameters by scoring variations against your existing evaluators.
+    - [Quickstart: run your first evaluation](/llms/studio/observability/evaluations/quickstart/llms.txt): Evaluate a prompt on a small dataset with the Evaluation SDK, then read the scores in your terminal and in Studio.
+    - [Configure statistics](/llms/studio/observability/evaluations/statistics/llms.txt): Configure the run-level statistics an evaluator exposes, such as averages, totals, percentiles, or F1.
+    - [Configure system params](/llms/studio/observability/evaluations/system-params/llms.txt): Externalize model, prompt, and other task settings with System so each run records which parameters produced its results.
+    - [Workflow evaluation plugin](/llms/studio/observability/evaluations/workflows-plugin/llms.txt): Run offline evaluations inside Mistral Workflows with the evaluation plugin, which executes tasks and scorers as Temporal activities.
+      - [Evaluate Agents SDK agents in a workflow](/llms/studio/observability/evaluations/workflows-plugin/agents/llms.txt): Evaluate an Agents SDK agent from a workflow with AgentSystem: declare the agent on the task, run several agents, evaluate a deployed agent, and optimize.
+      - [Workflow evaluation plugin API reference](/llms/studio/observability/evaluations/workflows-plugin/api-reference/llms.txt): Reference for evaluation.run(), its result, and the imports of the workflows evaluation plugin.
+      - [Building blocks](/llms/studio/observability/evaluations/workflows-plugin/building-blocks/llms.txt): Call the individual steps of evaluation.run() yourself when your workflow manages its own fan-out.
+      - [Decorators](/llms/studio/observability/evaluations/workflows-plugin/decorators/llms.txt): Mark tasks, scorers, and callbacks as Temporal activities and set their timeout, retries, and concurrency.
+      - [Optimize prompts and parameters in a workflow](/llms/studio/observability/evaluations/workflows-plugin/optimization/llms.txt): Run evaluation.optimize() inside a workflow to search over tunable slots and return the best configuration.
+      - [Rescore persisted runs in a workflow](/llms/studio/observability/evaluations/workflows-plugin/rescoring/llms.txt): Rescore persisted runs from a workflow with evaluation.rescore(), running your scorers as activities.
+      - [Task modes](/llms/studio/observability/evaluations/workflows-plugin/task-modes/llms.txt): Pass a decorated function, a workflow class, or a workflow name as the task, and see how each one fans out the dataset.
+  - [Online evaluations](/llms/studio/observability/online-evaluations/llms.txt): Evaluate production traffic continuously with LLM judges that score your traces asynchronously.
+    - [API reference](/llms/studio/observability/online-evaluations/api/llms.txt): Every endpoint and field for online evaluations.
+    - [Live evals](/llms/studio/observability/online-evaluations/live-evals/llms.txt): Select traffic, map variables, sample.
+    - [Quickstart: score your first span with online evaluations](/llms/studio/observability/online-evaluations/quickstart/llms.txt): Score your first span end to end with curl.
+    - [Reading results](/llms/studio/observability/online-evaluations/results/llms.txt): Search, latest-per-span, and aggregation.
+    - [Scorers](/llms/studio/observability/online-evaluations/scorers/llms.txt): Write a judge prompt and pick an output type.
+  - [Distributed tracing](/llms/studio/observability/traces/llms.txt): Capture every request in your AI application as an OpenTelemetry trace, a tree of spans with inputs, outputs, latency, and token counts.
+    - [Data redaction](/llms/studio/observability/traces/data-redaction/llms.txt): How client-side redaction scrubs secrets and personally identifiable information from spans before they leave your environment.
+    - [Explore traces](/llms/studio/observability/traces/explorer/llms.txt): Search, filter, and inspect traces and spans in the Trace Explorer, and turn spans into dataset records.
+    - [Quickstart: send your first trace](/llms/studio/observability/traces/quickstart/llms.txt): Instrument a Python script with the Mistral SDK, send a first trace to Studio, and find it in the Trace Explorer.
+    - [Send traces](/llms/studio/observability/traces/send-traces/llms.txt): Instrument Mistral products, the Mistral SDK, and your own code to send OpenTelemetry traces to Mistral.
+- [Prompts and Skills](/llms/studio/prompts-and-skills/llms.txt): Store prompts and skills once, version them, share them with your workspace, and reuse them across applications and Vibe.
+  - [Create a prompt in Studio](/llms/studio/prompts-and-skills/create-a-prompt/llms.txt): Save a prompt template in Studio and choose whether to keep it private or share it with your workspace in ~5 minutes.
+  - [Create a skill in Studio](/llms/studio/prompts-and-skills/create-a-skill/llms.txt): Package reusable instructions and files into a skill from Studio in ~10 minutes.
+  - [Quickstart: create and use a prompt](/llms/studio/prompts-and-skills/quickstart/llms.txt): Store a prompt in Studio, use it from your code through an alias, then change your application's behavior by promoting a new version, without redeploying.
+  - [Use prompts in chat completions](/llms/studio/prompts-and-skills/use-prompts-in-chat-completions/llms.txt): Fetch a stored prompt by ID, name, version, or alias, and pass it as the system message of a chat completion.
+  - [Versions and aliases](/llms/studio/prompts-and-skills/versions-and-aliases/llms.txt): Version prompts and skills, and promote a version between environments with aliases, without a code release.
+- [Moderation & Guardrailing](/llms/studio/safety-moderation/llms.txt): Guardrail your applications with custom guardrails declared in API requests, or classify text and conversations with the Moderation API.
+  - [Quickstart: moderate an input](/llms/studio/safety-moderation/quickstarts/llms.txt): Classify one input with the moderation API, then block unsafe inputs with a guardrail.
+- [Search](/llms/studio/search/llms.txt): Choose how to ground your agents in your documents: Libraries, Search Index, Search Toolkit, Agentic Search, or Knowledge.
+  - [Agentic Search](/llms/studio/search/agentic-search/llms.txt): Let agents search, open, navigate, and grep a corpus to gather evidence, using Agentic Search as MCP tools or with the Search Toolkit SDK.
+  - [Knowledge](/llms/studio/search/knowledge/llms.txt): Understand knowledge bases: named sets of pages kept current from your connected sources, for people and for agents to read.
+  - [Libraries](/llms/studio/search/libraries/llms.txt): Create Libraries, upload documents, index websites, check processing status, control access, and connect Libraries to agents for RAG.
+    - [Quickstart: create a library and ask it a question](/llms/studio/search/libraries/quickstart/llms.txt): Create a library, add a document, and get an answer grounded in it, in about 10 minutes.
+  - [Search Index](/llms/studio/search/search-index/llms.txt): Understand Search Index and choose how to ingest and retrieve your company data.
+    - [Basic operations](/llms/studio/search/search-index/basic-operations/llms.txt): Create, populate, query, update, and delete a Search Index.
+    - [Quickstart: create and query an index](/llms/studio/search/search-index/quickstarts/llms.txt): Create a search index, ingest documents, and run a first query.
+  - [Search Toolkit](/llms/studio/search/search-toolkit/llms.txt): Understand the Search Toolkit Python framework for ingestion, retrieval, and evaluation, its components, and how to install it.
+    - [Changelog](/llms/studio/search/search-toolkit/changelog/llms.txt): Release history for Search Toolkit.
+    - [Concepts](/llms/studio/search/search-toolkit/concepts/llms.txt): Understand how Search Toolkit represents documents, chunks, and the embedding vectors stored in an index.
+      - [Document model](/llms/studio/search/search-toolkit/concepts/document-model/llms.txt): How Search Toolkit represents documents and chunks, and the deterministic identity that ties them together.
+      - [Embedding model](/llms/studio/search/search-toolkit/concepts/embedding-model/llms.txt): How Search Toolkit describes embedding vector dimensions, data type, and distance metric separately from the embedder that produces them.
+    - [Ingestion](/llms/studio/search/search-toolkit/ingestion/llms.txt): Turn raw documents into indexed chunks with loaders, extractors, and splitters, route files by type, and checkpoint the pipeline.
+      - [Embedders](/llms/studio/search/search-toolkit/ingestion/embedders/llms.txt): Convert text into vector embeddings for semantic search.
+      - [Chunk enrichers](/llms/studio/search/search-toolkit/ingestion/enrichers/llms.txt): Add custom metadata to chunks during ingestion.
+      - [Document extractors](/llms/studio/search/search-toolkit/ingestion/extractors/llms.txt): Extract content from File objects into Document objects for processing.
+      - [File loaders](/llms/studio/search/search-toolkit/ingestion/loaders/llms.txt): Load files from various sources into File objects for ingestion.
+      - [Text splitters](/llms/studio/search/search-toolkit/ingestion/splitters/llms.txt): Divide documents into retrievable DocumentChunk objects for indexing.
+    - [Quickstart: build a RAG pipeline](/llms/studio/search/search-toolkit/quickstart/llms.txt): Index two text files in a Mistral Search Index with the Search Toolkit, then search them, in about 10 minutes.
+    - [Retrieval](/llms/studio/search/search-toolkit/retrieval/llms.txt): Query the Mistral Search Index with search for simple queries, or retrieve to combine retrievers, weight fusion, and filter results.
+      - [Document navigation](/llms/studio/search/search-toolkit/retrieval/document-navigation/llms.txt): Read a document in order around a search hit, step through it, or grep it for an exact term. These methods are the building blocks of Agentic Search.
+      - [Filters](/llms/studio/search/search-toolkit/retrieval/filters/llms.txt): Narrow retrieval results to the chunks whose fields match a set of conditions.
+      - [Retrievers](/llms/studio/search/search-toolkit/retrieval/retrievers/llms.txt): Describe a vector, keyword, or hybrid query for a Mistral Search Index.
+    - [Search index](/llms/studio/search/search-toolkit/search-index/llms.txt): Persist processed chunks and enable efficient search across your document collection.
+      - [Custom vector stores](/llms/studio/search/search-toolkit/search-index/custom-vector-stores/llms.txt): Implement your own storage backend for Search Toolkit.
+      - [Mistral Search Index](/llms/studio/search/search-toolkit/search-index/mistral-search-index/llms.txt): Store and search your Search Toolkit chunks in a Mistral Search Index, with no database to operate.
+      - [Postgres](/llms/studio/search/search-toolkit/search-index/postgres/llms.txt): Declare collections, manage the database, and run dense and hybrid search on PostgreSQL with pgvector.
+      - [Qdrant](/llms/studio/search/search-toolkit/search-index/qdrant/llms.txt): Community-managed Qdrant search index backend plugin.
+      - [Vespa](/llms/studio/search/search-toolkit/search-index/vespa/llms.txt): Define, deploy, and operate Vespa applications - schema management, migrations, ranking configuration, and production deployment.
+        - [Anatomy of a Vespa application](/llms/studio/search/search-toolkit/search-index/vespa/anatomy/llms.txt): Understand the parts of a Vespa application: the application package, migrations, schemas, fields, ranking profiles, and query profiles.
+        - [CLI reference](/llms/studio/search/search-toolkit/search-index/vespa/cli/llms.txt): Reference for the mistral-vespa CLI commands and flags to generate migrations, deploy, and run a local Vespa instance.
+        - [Local development](/llms/studio/search/search-toolkit/search-index/vespa/local-development/llms.txt): Create a schema, deploy Vespa locally with Docker, feed and query documents, then iterate on the schema with new migrations.
+        - [Migration helpers reference](/llms/studio/search/search-toolkit/search-index/vespa/migration-helpers/llms.txt): Reference for the helpers you call in a Vespa migration to configure the application, create schemas, and set indexing and search modes.
+        - [Manage schema](/llms/studio/search/search-toolkit/search-index/vespa/migrations/llms.txt): Define and evolve Vespa schemas with append-only Python migrations, add fields, manage multiple schemas, and deploy the changes.
+        - [Deploy and operate](/llms/studio/search/search-toolkit/search-index/vespa/operations/llms.txt): Configure the Vespa client connection and TLS, check health and readiness, and set up a Vespa application for production.
+        - [Manage ranking](/llms/studio/search/search-toolkit/search-index/vespa/query-profiles/llms.txt): Control Vespa ranking at query time with query profiles that bundle a ranking profile, function weights, and query parameters.
+- [Secrets Manager](/llms/studio/secrets/llms.txt): Store credentials in Secrets Manager and reference them from your managed deployments without hardcoding.
+- [Triggers and webhooks](/llms/studio/triggers-and-webhooks/llms.txt): Start workflows from events in your tools and APIs.
+- [What is Mistral Workflows?](/llms/studio/workflows/llms.txt): What Mistral Workflows is, which problems it solves, when to use it, and how it fits with the rest of Mistral.
+  - [Building Workflows](/llms/studio/workflows/building-workflows/llms.txt): Find the guides to install the Workflows SDK, write workflows and activities, and add scheduling, streaming, encryption, and integrations.
+    - [Activities](/llms/studio/workflows/building-workflows/activities/llms.txt): Build activities, the units of work with side effects in a workflow, and choose the activity flavor that fits your task.
+      - [Activity basics](/llms/studio/workflows/building-workflows/activities/basics/llms.txt): Define activities and configure their names, timeouts, retry policies, heartbeats, and worker stickiness, and structure nested activities.
+      - [Local activities](/llms/studio/workflows/building-workflows/activities/local-activities/llms.txt): Run fast activities directly in the workflow worker process to skip scheduling overhead, and know when to avoid them.
+      - [Sticky worker sessions](/llms/studio/workflows/building-workflows/activities/sticky-worker-sessions/llms.txt): Route several activities to the same worker to reuse expensive resources, such as a loaded model or open connection, and keep state.
+    - [Build in Vibe](/llms/studio/workflows/building-workflows/build-in-vibe/llms.txt): Describe a workflow in natural language in Vibe Code Web and let the agent write, test, and deploy it.
+    - [Compression](/llms/studio/workflows/building-workflows/compression/llms.txt): Compress workflow inputs, activity I/O, and signal data on your workers to cut network bytes and stay under the 2MB payload limit.
+    - [Connectors in workflows](/llms/studio/workflows/building-workflows/connectors/llms.txt): Call external services such as GitHub, Notion, or Slack from a workflow with Connector slots, without managing credentials yourself.
+    - [Consuming Streaming Events](/llms/studio/workflows/building-workflows/consuming-events/llms.txt): Listen to the events a workflow execution emits in real time, with the SDK client or the SSE endpoints, and resume after disconnection.
+    - [Continue-As-New](/llms/studio/workflows/building-workflows/continue-as-new/llms.txt): Reset the event history of a workflow while carrying its state forward, so long-running workflows stay under history size limits.
+    - [Dependency Injection](/llms/studio/workflows/building-workflows/dependency-injection/llms.txt): Pass shared resources such as database connections, API clients, and config into activities with Depends providers set up at worker startup.
+    - [Durable agents](/llms/studio/workflows/building-workflows/durable-agents/llms.txt): Run an LLM agent loop inside a workflow so its state survives crashes, with tools, multi-agent handoffs, and MCP servers.
+    - [Encryption](/llms/studio/workflows/building-workflows/encryption/llms.txt): Encrypt workflow inputs, activity I/O, and signal data with AES-GCM before they leave your worker, and rotate keys without downtime.
+    - [Install the SDK](/llms/studio/workflows/building-workflows/installation/llms.txt): Install the Workflows SDK with uv, add optional dependencies for the Mistral plugin or cloud storage, and verify the setup.
+    - [Mistral client](/llms/studio/workflows/building-workflows/mistral-client/llms.txt): Use get_mistral_client() in activities to get a Mistral SDK client with authentication, telemetry, and on-behalf-of credentials.
+    - [On-behalf-of workflows](/llms/studio/workflows/building-workflows/on-behalf-of/llms.txt): Run a workflow as the user who triggered it, with short-lived user credentials in activities, on a hardened deployment.
+    - [Payload offloading](/llms/studio/workflows/building-workflows/payload-offloading/llms.txt): Move data larger than the 2MB payload limit between workflow steps by offloading activity fields or whole payloads to storage.
+    - [Plugins](/llms/studio/workflows/building-workflows/plugins/llms.txt): Use the official Mistral AI and Evaluation plugins in your workflows, and package your own reusable workflows and activities.
+    - [Workflow scheduling](/llms/studio/workflows/building-workflows/scheduling/llms.txt): Run workflows on a cron, interval, or calendar schedule, and set overlap, catchup, pause on failure, and jitter policies.
+    - [Search Keys](/llms/studio/workflows/building-workflows/search-keys/llms.txt): Attach key/value search keys to executions from the workflow input or mid-run, then filter executions by them in the API or Studio.
+    - [Streaming Events](/llms/studio/workflows/building-workflows/streaming/llms.txt): Publish real-time events from workflows and activities to drive live UIs, progress updates, and token-by-token LLM output.
+    - [Child workflows](/llms/studio/workflows/building-workflows/sub-workflows/llms.txt): Start child workflows from a parent workflow, choose between a child workflow and an activity, and set the parent close policy.
+    - [Triggers and webhooks](/llms/studio/workflows/building-workflows/triggers-and-webhooks/llms.txt): Start workflows from events in business tools and APIs.
+    - [Visualize your workflow](/llms/studio/workflows/building-workflows/visualize-your-workflow/llms.txt): See your workflow as a graph in Studio, with control flow, handlers, connectors, and AI summaries, and what data is sent to Mistral.
+    - [Waiting for Conditions](/llms/studio/workflows/building-workflows/waiting-for-conditions/llms.txt): Pause a workflow until a condition becomes true or a timeout fires, for approval flows and other human-in-the-loop patterns.
+    - [WorkflowsException](/llms/studio/workflows/building-workflows/workflow-exception/llms.txt): Raise WorkflowsException for expected, structured errors with a code and HTTP status, and look up the error codes.
+    - [Workflow Tags](/llms/studio/workflows/building-workflows/workflow-tags/llms.txt): Tag workflow definitions with searchable strings through the update endpoint, and filter the workflow list by tags.
+    - [Workflows](/llms/studio/workflows/building-workflows/workflows/llms.txt): Decide what belongs in a workflow versus an activity, define workflow inputs and execution timeouts, and use signals and queries.
+      - [Workflow Determinism](/llms/studio/workflows/building-workflows/workflows/determinism/llms.txt): Keep workflow code deterministic so replay works, move non-deterministic work to activities, and configure the sandbox.
+  - [Core concepts](/llms/studio/workflows/concepts/llms.txt): Understand how the Workflows API, workers, workflows, and activities fit together before reading each deep-dive page.
+    - [Activities](/llms/studio/workflows/concepts/activities/llms.txt): Understand activities, the async functions that perform I/O and side effects, with retry policies, heartbeats, and limits.
+    - [Deployments](/llms/studio/workflows/concepts/deployments/llms.txt): Understand deployments, named groups of workers that own workflow definitions, and how DEPLOYMENT_NAME separates environments.
+    - [Events](/llms/studio/workflows/concepts/events/llms.txt): Understand how events form the execution history that workers replay to resume workflows, the event types, and history limits.
+    - [Executions](/llms/studio/workflows/concepts/executions/llms.txt): Start a workflow execution, follow its statuses to a terminal state, read its state, and tell executions apart from runs.
+    - [Workers](/llms/studio/workflows/concepts/workers/llms.txt): Understand workers, the stateless processes that register workflows and activities, poll for tasks, and run your code.
+    - [Workflows](/llms/studio/workflows/concepts/workflows/llms.txt): Understand workflows as the orchestration layer that coordinates activities, survives failures, and must stay deterministic.
+  - [Interacting with Workflows](/llms/studio/workflows/interacting-with-workflows/llms.txt): Send messages to running workflows, read their state, or update them, and build workflows that users interact with in a conversation.
+    - [Conversational Workflows](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/llms.txt): Build workflows that users run from a conversation in Vibe Work: send messages, wait for input, and stream agent responses.
+      - [Canvas](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/canvas/llms.txt): Return markdown, code, diagrams, slides, or React components as a canvas, and let users edit a canvas mid-workflow.
+      - [Forms and confirmations](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/forms-and-confirmations/llms.txt): Ask users for structured input in a conversational workflow with typed form fields, file uploads, and accept/decline confirmations.
+      - [Progress tracking](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/progress-tracking/llms.txt): Show a checklist of workflow steps in Vibe Work with TodoList, and update each item's status with a context manager or manually.
+      - [Publish in Vibe](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/publish-in-vibe/llms.txt): Return a ChatAssistantWorkflowOutput to publish a conversational workflow in Vibe Work, tag input variants, and report errors.
+      - [Tool UI](/llms/studio/workflows/interacting-with-workflows/conversational-workflows/tool-ui/llms.txt): Render rich UI components in the Vibe Work chat and show what your workflow tools are doing with file, command, and generic tool UI states.
+    - [Queries](/llms/studio/workflows/interacting-with-workflows/queries/llms.txt): Expose query handlers that let external systems read the current state of a running workflow synchronously, without modifying it.
+    - [Signals](/llms/studio/workflows/interacting-with-workflows/signals/llms.txt): Send asynchronous messages with payloads to a running workflow, and handle them with signal handlers and input validation.
+    - [Updates](/llms/studio/workflows/interacting-with-workflows/updates/llms.txt): Modify a running workflow's state from an external system and get a response back, with update handlers that can run activities.
+  - [Managing Workflows in Production](/llms/studio/workflows/managing-workflows-in-production/llms.txt): Scale, throttle, troubleshoot, and recover workflows that run in production.
+    - [Concurrency patterns: scale your workflows](/llms/studio/workflows/managing-workflows-in-production/concurrency/llms.txt): Process large batches in parallel with asyncio.gather, the List Executor, or the Chain Executor, and stay under the event history limit.
+    - [API Error Codes](/llms/studio/workflows/managing-workflows-in-production/error-codes/llms.txt): Look up the WF_XXXX error codes returned by the Workflows API, with their HTTP status, category, and meaning.
+    - [Execution Context](/llms/studio/workflows/managing-workflows-in-production/execution-context/llms.txt): Read runtime information such as the current execution ID from workflow code, for logging or correlating with external systems.
+    - [Rate Limiting in Workflows](/llms/studio/workflows/managing-workflows-in-production/rate-limiting/llms.txt): Limit how often activities run across workers with rate limits and keys, and understand how keys affect worker poll limits.
+    - [Resetting Workflows](/llms/studio/workflows/managing-workflows-in-production/reset-workflow/llms.txt): Restart a stuck or failed workflow execution from a chosen point in its event history once the underlying problem is fixed.
+  - [Migrate from SDK v3 to v4](/llms/studio/workflows/migrate-v3-to-v4/llms.txt): Upgrade workers from Workflows SDK v3 to v4: server requirements, removed arguments and APIs, deployment routing, events, execution identity, and telemetry changes.
+  - [Workflow observability](/llms/studio/workflows/observability/llms.txt): Understand how workers export logs, traces, and metrics, fetch workflow traces and logs, and send telemetry to your own OTEL endpoint.
+  - [Quickstart: build your first workflow](/llms/studio/workflows/quickstarts/llms.txt): Scaffold a workflows project, run a worker on your machine, and get the result of your first execution, in about 15 minutes.
+
+## Vibe
+
+Full content of this section: /llms/vibe/llms-full.txt
+
+- [Vibe](/llms/vibe/llms.txt): Vibe is Mistral's unified agent for productivity and coding tasks, built for professional use and available across web, mobile, your code editor, and your terminal.
+- [Chat (legacy)](/llms/vibe/chat-legacy/llms.txt): Find the documentation of the legacy Chat features and the Work equivalent to use once the Chat tab is gone.
+  - [Agents](/llms/vibe/chat-legacy/agents/llms.txt): Create, use, and share Agents in the legacy Chat tab: reusable assistants with their own instructions, tools, and knowledge sources.
+  - [Code Interpreter](/llms/vibe/chat-legacy/code-interpreter/llms.txt): Run Python and TypeScript code inside the legacy Chat tab, work with files, and find the native code interpreter that replaces it in Work.
+  - [Deep Research](/llms/vibe/chat-legacy/deep-research/llms.txt): Run multi-step web research in the legacy Chat tab, review the search plan, and get a structured report with citations.
+  - [Memories](/llms/vibe/chat-legacy/memories/llms.txt): Let Vibe remember your preferences and context in the legacy Chat tab, and manage, turn off, or replace Memories with Knowledge.
+  - [Think mode](/llms/vibe/chat-legacy/think-mode/llms.txt): Use Think mode in the legacy Chat tab to have Vibe reason step by step through complex problems, or switch to the fast/think toggle.
+- [Choose Work or Code](/llms/vibe/choose-chat-work-code/llms.txt): A closer look at each Vibe mode: when to use it, what it does, and where to start.
+- [Vibe Code](/llms/vibe/code/llms.txt): What Vibe Code can do in your codebase, how it keeps you in control of its actions, and how to set it up on each surface.
+  - [Choose CLI, VS Code, web, or Desktop sessions](/llms/vibe/code/choose-cli-vscode-web-sessions/llms.txt): Compare the Vibe Code CLI, VS Code extension, Vibe Code Web, and Vibe Desktop to choose the surface that fits your task.
+  - [Install and setup](/llms/vibe/code/cli/llms.txt): Install the Vibe CLI, start it in your project, choose an access path, and verify, update, or reset your setup.
+    - [Admin config](/llms/vibe/code/cli/admin-config/llms.txt): Distribute models, providers, MCP servers, and tool policies to Vibe Code CLI and VS Code users from the Admin Panel.
+    - [Agents](/llms/vibe/code/cli/agents/llms.txt): Use the built-in agents of the Vibe Code CLI, or define custom agents and subagents with their own prompts, models, tools, and approvals.
+    - [API keys and profiles](/llms/vibe/code/cli/api-keys-profiles/llms.txt): Create a Mistral API key, give it to the Vibe Code CLI, check which credentials it uses, and switch between accounts or providers.
+    - [Commands and shortcuts](/llms/vibe/code/cli/commands-shortcuts/llms.txt): Control a Vibe session from the terminal with built-in slash commands and keyboard shortcuts.
+    - [Configuration](/llms/vibe/code/cli/configuration/llms.txt): Find, open, and validate the config.toml files of the Vibe Code CLI, and set agents, models, MCP servers, skills, tools, and hooks.
+    - [Configuration reference](/llms/vibe/code/cli/configuration-reference/llms.txt): Look up every key accepted by config.toml and agent files, from providers and models to MCP servers, tool permissions and sensitive files.
+    - [Connectors](/llms/vibe/code/cli/connectors/llms.txt): Use Mistral-managed connectors in the Vibe Code CLI, compare them with MCP servers, and list, enable or disable them in a session.
+    - [Hooks](/llms/vibe/code/cli/hooks/llms.txt): Run shell commands at points in the Vibe Code CLI lifecycle to block, audit or rewrite tool calls, prompts and model responses with hooks.toml.
+    - [MCP servers](/llms/vibe/code/cli/mcp-servers/llms.txt): Add MCP servers to the Vibe Code CLI from the command line or config.toml, sign in to OAuth servers, and control their tool permissions.
+    - [Using offline models](/llms/vibe/code/cli/offline-models/llms.txt): Deploy Devstral or another model behind an OpenAI-compatible API, for example with vLLM, and point the Vibe Code CLI at your local server.
+    - [Plugins](/llms/vibe/code/cli/plugins/llms.txt): Bundle skills, MCP servers, knowledge, subagents and hooks into a plugin directory with a plugin.json manifest, and share it with your team.
+    - [Skills](/llms/vibe/code/cli/skills/llms.txt): Write SKILL.md files to add reusable workflows and custom slash commands to Vibe Code, and choose where skills load from.
+    - [Terminal support](/llms/vibe/code/cli/terminal-support/llms.txt): Choose a recommended terminal for the Vibe CLI and work around missing features in tmux, SSH sessions, IDE terminals and Windows.
+    - [Work with the CLI](/llms/vibe/code/cli/work-with-cli/llms.txt): Use the Vibe Code CLI in interactive or programmatic mode: reference files, run slash and shell commands, and review changes before they apply.
+  - [Code on Desktop](/llms/vibe/code/desktop/llms.txt): What Vibe Desktop does on macOS and Windows: run coding sessions locally or in a cloud sandbox, follow the agent, and review the result.
+    - [Your first coding task](/llms/vibe/code/desktop/first-coding-task/llms.txt): Fix one failing test in a local repository with Vibe Desktop, from opening a session to following the investigation and reviewing the result.
+    - [Follow and inspect work](/llms/vibe/code/desktop/follow-work/llms.txt): Follow the agent's progress in Vibe Desktop, inspect files and command output in panels, and run your own commands beside the work.
+    - [Organize your conversations](/llms/vibe/code/desktop/organize-conversations/llms.txt): Group sessions in projects, pin or archive sessions and sub-sessions, and switch between them with the keyboard in Vibe Desktop.
+    - [Work on parallel tasks](/llms/vibe/code/desktop/parallel-tasks/llms.txt): Split work in Vibe Desktop with git worktrees, sub-sessions and subagents, then bring the results back together in the main session.
+    - [Review changes and pull requests](/llms/vibe/code/desktop/review-changes/llms.txt): Inspect the diff, verify the behavior, check pull request status and resolve conflicts before delivering a change made in Vibe Desktop.
+  - [Safety, approvals, and permissions](/llms/vibe/code/safety-approvals-permissions/llms.txt): Control what Vibe Code can run with agents, smart approve, trusted folders, per-tool permissions and bash allow and deny lists.
+  - [Use Vibe in other IDEs](/llms/vibe/code/use-vibe-in-other-ides/llms.txt): Add Vibe as an Agent Client Protocol agent in Xcode, JetBrains IDEs and other ACP-compatible clients, then authenticate it.
+  - [Install and authenticate](/llms/vibe/code/vs-code-extension/llms.txt): Install Mistral Vibe for VS Code from the Marketplace or a VSIX, open the Vibe panel, sign in and verify the setup.
+    - [Agents](/llms/vibe/code/vs-code-extension/agents/llms.txt): Choose a built-in agent such as Ask, Accept Edits or Smart Approve in the VS Code extension, or define your own custom agents.
+    - [Commands and slash commands](/llms/vibe/code/vs-code-extension/commands-slash-commands/llms.txt): Control Vibe Code in VS Code with slash commands, keyboard shortcuts and Command Palette commands, and see how they compare with the CLI.
+    - [Migration from Mistral Code Enterprise](/llms/vibe/code/vs-code-extension/migration-mistral-code-enterprise/llms.txt): Move from the Mistral Code extension to Mistral Vibe for VS Code: key differences, migration steps and what does not carry over.
+    - [Extension settings](/llms/vibe/code/vs-code-extension/settings/llms.txt): How the VS Code extension handles telemetry and reuses the Vibe configuration shared with the CLI until a dedicated settings panel ships.
+    - [Work with the extension](/llms/vibe/code/vs-code-extension/work-with-extension/llms.txt): Open Vibe in VS Code, send prompts with editor context such as files and selections, and review the agent's actions in your workspace.
+  - [Get started with Vibe Code Web](/llms/vibe/code/web/llms.txt): Start remote coding tasks on GitHub repositories from the browser, supervise the agent in a cloud sandbox, and review its pull request.
+    - [GitHub repositories and permissions](/llms/vibe/code/web/github-repositories-permissions/llms.txt): How the Mistral GitHub App authenticates for Vibe Code Web, which repository actions it can perform, and how to revoke its access.
+    - [Limits and lifecycle](/llms/vibe/code/web/limits-and-lifecycle/llms.txt): Understand how a Vibe Code Web session starts, runs and ends, which limits and daily quotas apply, and what persists afterwards.
+    - [Projects](/llms/vibe/code/web/projects/llms.txt): Create a Vibe Code Web project from GitHub repositories of one owner, start and manage its sessions, and edit or delete the project.
+    - [Sandbox environment](/llms/vibe/code/web/sandbox-environment/llms.txt): Understand what the isolated cloud sandbox of a Vibe Code Web session includes, its network access, credentials, and what persists after it ends.
+    - [Security](/llms/vibe/code/web/security/llms.txt): Understand prompt-injection risks in Vibe Code Web sessions, the mitigations in place, and how session data is handled.
+    - [Sessions](/llms/vibe/code/web/sessions/llms.txt): How a Vibe Code Web session starts, runs in a sandbox, and ends with a branch or pull request you can keep iterating on.
+    - [Vibe Code Web for Slack: Quickstart](/llms/vibe/code/web/slack-integration/llms.txt): Start Vibe Code Web sessions from a Slack thread: configure the app, write good prompts, and get a GitHub pull request back.
+- [Vibe Work](/llms/vibe/work/llms.txt): Delegate multi-step tasks across your apps and tools with Vibe Work, on the web, on mobile, or in the desktop app.
+  - [Work on Desktop](/llms/vibe/work/desktop/llms.txt): Use Vibe Work in the macOS and Windows desktop app, and add or clear local folders as context for your tasks.
+  - [Get started with Work](/llms/vibe/work/web/llms.txt): Start a task in Vibe Work, give it the right context, follow its todos and progress, and review the result before using it.
+    - [Code Interpreter](/llms/vibe/work/web/code-interpreter/llms.txt): Run Python and TypeScript code in an isolated sandbox inside Vibe Work to analyze files, compute results, and build charts.
+    - [Connect tools with Connectors](/llms/vibe/work/web/connectors/llms.txt): Connect Work to services like Gmail, Google Drive, GitHub, or Notion so it can retrieve, analyze, and act on their data in tasks.
+      - [MCP Connectors](/llms/vibe/work/web/connectors/mcp-connectors/llms.txt): Connect Work to third-party and custom MCP servers, configure authentication and per-function permissions, and troubleshoot issues.
+    - [Content Credentials in Vibe](/llms/vibe/work/web/content-credentials/llms.txt): Learn which files Vibe marks with Content Credentials, what the Content Credentials contain, and how to check a file.
+    - [Set custom instructions](/llms/vibe/work/web/custom-instructions/llms.txt): Define persistent preferences such as your role, domain, and output style that Work applies to every task.
+    - [Work with Files and Canvas](/llms/vibe/work/web/files-and-canvas/llms.txt): Upload documents, images, audio, and spreadsheets into a task, then review, edit, and refine Work's output in Canvas.
+    - [Generate images](/llms/vibe/work/web/image-generation/llms.txt): Enable image generation in Work, then create and edit images from plain-language prompts, with templates and best practices.
+    - [Knowledge](/llms/vibe/work/web/knowledge/llms.txt): How Knowledge saves context from your conversations so Vibe can recall it later, and how to manage, turn off, or control it.
+    - [Add context with Libraries](/llms/vibe/work/web/libraries/llms.txt): Build persistent knowledge bases from your documents and web pages, attach them to tasks, and share them with your Organization.
+    - [Mini apps](/llms/vibe/work/web/mini-apps/llms.txt): Ask Work to build interactive React mini apps in Canvas, switch between preview and code, iterate, download, and share them.
+    - [Group tasks with Projects](/llms/vibe/work/web/projects/llms.txt): Group chats into Projects with their own instructions and shared files, and add, move, or remove chats between them.
+    - [Safety and approvals](/llms/vibe/work/web/safety-and-approvals/llms.txt): Supervise Work with action approvals, per-function Connector permissions, todos, reasoning summaries, and Organization controls.
+    - [Schedule tasks](/llms/vibe/work/web/scheduled-tasks/llms.txt): Run a prompt automatically at a future date or on a recurring schedule, and manage notifications, approvals, and your schedules.
+    - [Reuse work with Skills](/llms/vibe/work/web/skills/llms.txt): Package reusable instructions and resources as Skills, use built-in ones like deep research, and create your own from a task.
+    - [Slides](/llms/vibe/work/web/slides/llms.txt): Create PowerPoint decks in Vibe Work from a prompt, your documents, or a template, then refine them and deliver them from Canvas.
+      - [Edit slides](/llms/vibe/work/web/slides/edit-slides/llms.txt): Polish a presentation by hand in the Canvas slide editor: manage slides, insert and format elements, and use keyboard shortcuts.
+      - [Present, export, and share](/llms/vibe/work/web/slides/present-export-share/llms.txt): Present a deck full screen, download it as PowerPoint or PDF, open it in Google Slides, or share a view-only link.
+    - [Spreadsheets](/llms/vibe/work/web/spreadsheets/llms.txt): Create spreadsheets with multiple sheets and formulas in Vibe Work, edit them in Canvas, and export, open in Google Sheets, or share.
+    - [Switch Organization or Workspace](/llms/vibe/work/web/switch-organization-workspace/llms.txt): Switch between Organizations and Workspaces from the Vibe sidebar, and understand how resources and settings are scoped per Workspace.
+    - [Use Voice mode](/llms/vibe/work/web/voice-mode/llms.txt): Dictate prompts to Work with your voice on web and mobile, talk in conversation mode, and check supported languages and privacy.
+    - [Search the web](/llms/vibe/work/web/web-search-open-url/llms.txt): Enable web search and Open URL so Work answers with up-to-date, cited sources or reads pages you link to.
+    - [Run Workflows](/llms/vibe/work/web/workflows/llms.txt): Attach Workflows that developers published from Studio to a Work chat, run them with a prompt, and get the result back in the chat.

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/*
+!data/.gitkeep
+node_modules/
+
+# large vendor doc dump (refetch: scripts/fetch-docs.sh)
+docs/vendor/mistral-llms-full.txt
+.env.bak
